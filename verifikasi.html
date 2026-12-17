@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifikasi peti kemas • Intercon</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="audit.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="./"><img src="assets/mark.svg" alt="">INTERCON</a><a class="outline" href="./#modul">← Kembali ke modul</a></div></header>
+<main class="wrap">
+<div class="row title"><div><div class="eyebrow"><b></b>JICT • Tanjung Priok &nbsp; / &nbsp; 3,400 detik</div><h1>Verifikasi peti kemas</h1></div>
+<div class="tools modes"><button id="photo" aria-pressed="true">Foto & garis</button><button id="rotate" aria-pressed="false">Model 3D ↻</button><button id="old" aria-pressed="false">17 kotak lama</button></div></div>
+<div class="audit">
+<section>
+<div id="stage">
+<canvas id="scene" tabindex="0" aria-label="Foto dengan garis dan nomor. Pilih nomor melalui daftar di bawah."></canvas>
+<div id="zoom"><button id="plus" title="Perbesar" aria-label="Perbesar">+</button><button id="minus" title="Perkecil" aria-label="Perkecil">−</button><button id="fit" title="Atur ulang tampilan" aria-label="Atur ulang tampilan">⤢</button></div>
+<div id="stamp"></div></div>
+<div class="tools ctrls">
+<button id="bare">Foto asli</button><button id="labels" aria-pressed="true">Nomor</button><button id="lines" aria-pressed="true">Garis</button><button id="auto" hidden>Putar 360°</button><button id="bird" hidden>Dari atas</button><button id="crop">Fokus pilihan</button><button id="saveImage">Unduh PNG</button>
+</div>
+<p id="hint" class="note"></p>
+<div class="row" id="legend"><button data-filter="clear"><i></i>Dua ujung <b></b></button><button data-filter="maybe"><i></i>Belum pasti <b></b></button><button data-filter="side"><i></i>Sisi saja <b></b></button><button data-filter="no"><i></i>Ditolak <b></b></button></div>
+</section>
+<aside>
+<div class="eyebrow">Hasil pemeriksaan</div>
+<div class="row totals"><div><strong id="num"></strong><small>atap terpilih</small></div><div><strong id="reviewed"></strong><small>disetujui manual</small></div></div>
+<p id="explain">Hitungan awal hanya memakai atap dengan dua ujung yang dapat ditelusuri. Ini hitungan visual sebagian area.</p>
+<div class="row selected"><button id="prevID" aria-label="Nomor sebelumnya">‹</button><label for="number">ID</label><select id="number" aria-label="Nomor penanda"></select><button id="nextID" aria-label="Nomor berikutnya">›</button></div>
+<p id="desc"></p>
+<div class="tools actions"><button id="yes">Terima</button><button id="maybe">Ragu</button><button id="no">Tolak</button></div>
+<div class="tools edit"><button id="adjust">Edit sudut</button><button id="add">+ Tambah atap</button><button id="undo">Urungkan</button></div>
+<p class="note" id="notice" role="status"></p>
+</aside></div>
+<div class="row scan"><h2>Periksa per area</h2><div class="tools"><button id="csv">Unduh CSV</button><button id="reset">Reset koreksi</button></div></div>
+<div class="tools" id="areas"></div>
+<div id="ids"></div>
+<div class="guideGrid">
+<div class="intro"><h3>Bagaimana membacanya?</h3><p>Garis tebal menandai ujung pendek atap. Garis tipis mengikuti sisi panjang. Hijau masuk hitungan, kuning perlu diperiksa. Ungu hanya menunjukkan bagian samping. Nomor adalah ID lokal, bukan kode peti kemas.</p></div>
+<div class="intro"><h3>Mengapa dahulu 17?</h3><p>Versi awal menampilkan 17 kotak sampel peti kemas dan dua crane. Pilih “17 kotak lama” untuk melihat bahwa beberapa kotak melewati batas atap. Nomor versi lama dan nomor baru memakai daftar berbeda.</p></div>
+<div class="intro"><h3>Apa yang bisa diputar?</h3><p>Model 3D mengikuti koordinat atap pada foto. Tinggi dan perspektif merupakan perkiraan. Model tidak menambahkan unit tersembunyi. Sisi ungu tetap diperiksa pada foto karena bentuk atapnya tidak diketahui.</p></div>
+</div>
+<details><summary>Metode dan batas pembacaan</summary><p>Frame 102 bila dihitung dari nol, 30 bingkai per detik. Koordinat diukur dari sudut kiri atas gambar 640 × 360. Garis ditelusuri secara visual, bukan keluaran detektor otomatis. Area jauh, unit tertutup, dan bagian yang tidak dapat dipisahkan dibiarkan tanpa nomor. Satu bidang atap terpilih dihitung sekali. Garis putus-putus hanya menggambarkan bagian yang bisa ditelusuri. Bidang di samping tumpukan tidak dihitung agar tidak terjadi penghitungan ganda. Hasil 3D memakai bidang atap bersama dan kamera perkiraan. Ukuran, jarak, dan tinggi tumpukan tidak terkalibrasi. Jangan gunakan angka ini untuk inventaris, TEU, atau tingkat keterisian terminal.</p></details>
+<p class="note">Sumber gambar dari cuplikan YouTube “Jakarta International Container Terminal ( JICT ) Tanjung Priok, Drone View !” milik pengunggah aslinya. <a href="assets/terminal.mp4#t=3.4">Buka video tanpa audio ↗</a></p>
+</main>
+<script src="tracks.js"></script><script src="outlines.js"></script><script src="audit.js"></script></body></html>

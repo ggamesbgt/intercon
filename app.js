@@ -54,6 +54,13 @@ function openDemo(i){
  else if(i===-1){content.innerHTML=`<video playsinline autoplay muted controls width="100%" style="display:block;max-height:56dvh;background:#000" src="assets/terminal.mp4" poster="assets/frame.jpg"></video><p class="note">${source}</p>`;const vid=content.querySelector('video');cleanup=()=>vid.pause()}
  else if(i<2)videoModule(i);
  else modelModule(i);
+ if(i>=0&&i<=2){
+  const link=document.createElement('a');
+  link.className='verifyLink';
+  link.href='verifikasi.html'+(i===2?'#3d':'');
+  link.textContent=i===2?'Putar atap dari foto 3,4 dtk ↗':'Verifikasi garis & nomor • 3,4 dtk ↗';
+  content.querySelector('aside').prepend(link)
+ }
  modal.scrollTop=0;$('#close').focus({preventScroll:true})
 }
 function exportCSV(name,rows){
@@ -120,7 +127,7 @@ function videoModule(count){
   let key=String(compare)+here.map(o=>o.id+'-'+o.guess).join(',')+'|'+[...excluded].join(',')+'|'+[...visible].join();
   if(lastKey===key)return;lastKey=key;
   let used=here.filter(o=>!excluded.has(o.id)).length;
-  $('#status').innerHTML='<strong>'+used+'</strong><small>'+(count?'peti kemas dalam sampel saat ini':'objek sampel ditampilkan')+'</small>';
+  $('#status').innerHTML='<strong>'+used+'</strong><small>'+(count?'peti kemas dalam sampel saat ini':'kotak sampel • sebagian area')+'</small>';
   $('#breakdown').innerHTML=count?`<div class="row">Penanda awal <b>${here.length}</b></div><div class="row">Dikeluarkan <b>${here.length-used}</b></div>`:Object.keys(colors).map(k=>`<div class="row"><span><i class="dot" style="background:${colors[k]}"></i>${k}</span><b>${visible.has(k)?here.filter(o=>o.kind===k).length:'Nonaktif'}</b></div>`).join('');
   const errors=here.filter(o=>o.kind!==o.guess);
   $('#trial').textContent=compare?(here.length?'Prediksi sesuai acuan pada '+(here.length-errors.length)+' dari '+here.length+' kotak. '+errors.map(o=>'ID '+o.id+' • AI memilih '+o.guess.toLowerCase()+', acuan '+o.kind.toLowerCase()+'.').join(' '):'Aktifkan jenis objek untuk membandingkan label.'):'';
@@ -129,7 +136,7 @@ function videoModule(count){
  function tick(){paint();if(alive&&!video.paused)raf=requestAnimationFrame(tick)}
  function toggle(id){video.pause();if(excluded.has(id))excluded.delete(id);else excluded.add(id);paint()}
  if(!count)$('#compare').onclick=e=>{compare=!compare;e.currentTarget.setAttribute('aria-pressed',compare);e.currentTarget.textContent=compare?'Kembali ke acuan':'Uji prediksi AI';paint()};
- video.onloadedmetadata=()=>{if(alive){video.currentTime=count?0:4;paint()}};
+ video.onloadedmetadata=()=>{if(alive){video.currentTime=count?0:3.4;paint()}};
  video.onseeked=paint;video.ontimeupdate=paint;
  video.onplay=()=>{play.innerHTML=icon('pause');play.setAttribute('aria-label','Jeda');cancelAnimationFrame(raf);tick()};
  video.onpause=()=>{play.innerHTML=icon('play');play.setAttribute('aria-label','Putar');cancelAnimationFrame(raf);paint()};

@@ -129,3 +129,7 @@ aside .row{margin:7px 0}.dot{display:inline-block;width:9px;height:9px;margin-ri
 #trial{font-size:13px;margin-top:10px;color:#ffda90}
 @media(min-width:1101px){.hero:before{background:linear-gradient(90deg,#061420 1%,#061420f7 13%,#061420e8 30%,#061420a6 45%,#05152428 61%,transparent 79%),linear-gradient(0deg,#071420a1,transparent 24%)}}
 @media(min-width:1750px){.truck span{left:22%}}
+.verifyLink{display:inline-block;background:#103334;border:1px solid #2c7f7c;color:#5ef5de;font-size:14px;font-weight:700;padding:9px 14px;border-radius:8px;text-align:center}
+.verifyLink:hover{background:#15474a}
+aside .verifyLink{margin:0 0 16px;font-size:13px;width:100%}
+@media(max-width:660px){.sectionTitle .verifyLink{font-size:11px;padding:7px 8px}.sectionTitle{gap:10px;flex-wrap:wrap}}
