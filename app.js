@@ -50,7 +50,7 @@ function openDemo(i){
  <div class="intro"><h3>01–02 • Periksa rekaman</h3><p>Putar video atau geser waktu. Pada modul hitung, pilih nomor yang keliru untuk mengeluarkannya dari hasil. Bandingkan hitungan saat video berhenti pada dua waktu berbeda.</p></div>
  <div class="intro"><h3>03 • Lihat dari atas</h3><p>Seret model untuk mengubah sudut pandang. Coba temukan area yang tertutup tumpukan dari satu sisi. Denah disederhanakan dari pola visual di video.</p></div>
  <div class="intro"><h3>04–05 • Uji skenario</h3><p>Ubah isi blok A1 lalu buka peta kepadatan. Coba alihkan sebagian tumpukan ke blok lain. Perubahan berlaku selama halaman ini terbuka.</p></div></div>
- <div class="tip"><b>Asal dan batas data.</b> Penanda video memakai sampel objek yang dipilih pada beberapa bingkai dan dilacak dengan aliran optik. Penghitungan menggunakan ID penanda. Model 3D dan kapasitas enam blok memakai data contoh. Ilustrasi utama dibuat dengan AI. Prototipe independen ini tidak terhubung ke sistem operasional JICT.</div><p class="source">${source}</p>`;
+ <div class="tip"><b>Asal dan batas data.</b> Penanda video memakai sampel objek yang dipilih pada beberapa bingkai dan dilacak dengan aliran optik. Model klasifikasi belajar dari ID lain dalam klip pendek yang sama. Hasil perbandingan tidak mengukur akurasi pada rekaman baru. Penghitungan menggunakan ID acuan. Model 3D dan kapasitas enam blok memakai data contoh. Ilustrasi utama dibuat dengan AI. Prototipe independen ini tidak terhubung ke sistem operasional JICT.</div><p class="source">${source}</p>`;
  else if(i===-1){content.innerHTML=`<video playsinline autoplay muted controls width="100%" style="display:block;max-height:56dvh;background:#000" src="assets/terminal.mp4" poster="assets/frame.jpg"></video><p class="note">${source}</p>`;const vid=content.querySelector('video');cleanup=()=>vid.pause()}
  else if(i<2)videoModule(i);
  else modelModule(i);
@@ -67,23 +67,26 @@ function currentTracks(seconds){
   if(f<series[0][0]||f>series.at(-1)[0]+2.99)return [];
   let k=series.findIndex(p=>p[0]>=f);if(k<0)k=series.length-1;
   let a=series[Math.max(0,k-1)],b=series[k],t=(f-a[0])/(b[0]-a[0]||1);
-  return [{id:i+1,kind,rect:a.slice(1).map((v,j)=>v+t*(b[j+1]-v))}]
+  const guess=['Peti kemas','Gantry crane','Truk'][predicted[i][t<.5?Math.max(0,k-1):k]];
+  return [{id:i+1,kind,guess,rect:a.slice(1).map((v,j)=>v+t*(b[j+1]-v))}]
  })
 }
 function videoModule(count){
  const colors={'Peti kemas':'#4affda','Gantry crane':'#ffd065',Truk:'#96c4ff'};
+ let compare=false;
  const excluded=new Set(),visible=new Set(Object.keys(colors));
  content.innerHTML=`<div class="split"><div>
  <div class="screen"><video muted playsinline preload="auto" poster="assets/frame.jpg" src="assets/terminal.mp4"></video><canvas width="1280" height="720" class="overlay ${count?'pick':''}" aria-label="Penanda sampel objek"></canvas></div>
  <div class="row controls"><button id="play" aria-label="Putar">${icon('play')}</button><input id="seek" aria-label="Posisi rekaman" type="range" step="0.01" min="0" max="6.9" value="0"><output id="time">0,0 / 6,9 dtk</output></div>
  <div class="tools">${count?`<button id="reset">${icon('reset')}Pulihkan semua</button><button id="export">${icon('download')}Unduh CSV</button>`:Object.keys(colors).map(k=>`<button data-kind="${k}" aria-pressed="true"><span class="dot" style="background:${colors[k]}"></span>${k}</button>`).join('')}
+ ${count?'':'<button id="compare" aria-pressed="false">Uji prediksi AI</button>'}
  <button id="slow" aria-pressed="false">0,5×</button></div>
  <p class="note">${source}</p></div>
  <aside><h3>${count?'Berapa yang terlihat?':'Apa yang dikenali kamera?'}</h3>
- <p>${count?'Jeda video lalu pilih nomor untuk mencoret atau memulihkan satu penanda.':'Pilih jenis objek untuk menyalakan atau mematikan kotaknya. Geser ke detik 5,6 untuk melihat contoh truk.'}</p>
- <div id="status" class="stat"></div><div id="breakdown"></div>
+ <p>${count?'Jeda video lalu pilih nomor untuk mencoret atau memulihkan satu penanda.':'Pilih jenis objek untuk menyaring kotak acuan. Aktifkan “Uji prediksi AI” lalu geser ke detik 5,6 untuk memeriksa contoh yang sulit.'}</p>
+ <div id="status" class="stat"></div><div id="breakdown"></div><div id="trial"></div>
  ${count?'<label>Koreksi dengan ID<select id="correct" aria-label="Ubah status penanda"></select></label>':''}
- <div class="tip">${count?'<b>Hindari hitungan ganda.</b> Satu ID dihitung sekali per bingkai. Jangan menjumlahkan hitungan antarwaktu. Unit tertutup dan area di luar sampel belum tercakup.':'<b>Cara kerja.</b> Contoh objek ditandai pada bingkai acuan. Komputer mengikuti pergeseran titik visual di antara bingkai. Kotak dapat bergeser. Detektor AI untuk penggunaan rutin perlu dilatih dan diuji pada rekaman lokal.'}</div>
+ <div class="tip">${count?'<b>Hindari hitungan ganda.</b> Satu ID dihitung sekali per bingkai. Jangan menjumlahkan hitungan antarwaktu. Unit tertutup dan area di luar sampel belum tercakup.':'<b>Cara kerja.</b> Kotak acuan dilacak dari pergeseran titik visual. Model Extra Trees menebak jenis objek dalam kotak dari warna, bentuk, dan tepi. Prediksi dihitung sebelumnya. Contoh truk kecil dan labelnya perlu dikonfirmasi operator.'}</div>
  </aside></div>`;
  const video=content.querySelector('video'),canvas=content.querySelector('canvas'),g=canvas.getContext('2d'),seek=$('#seek'),play=$('#play');
  g.scale(2,2);let alive=true,raf,here=[],hits=[],lastKey='';
@@ -94,7 +97,7 @@ function videoModule(count){
   here=currentTracks(time).filter(o=>count?o.kind==='Peti kemas':visible.has(o.kind));
   hits=[];
   let badges=[];
-  for(let {id,kind,rect:[x,y,r,d]} of here){
+  for(let {id,kind,guess,rect:[x,y,r,d]} of here){
    let ink=colors[kind],off=excluded.has(id);
    if(count){
     let u=Math.min(627,Math.max(12,(x+r)/2)),v=Math.min(347,Math.max(12,(y+d)/2));
@@ -105,22 +108,27 @@ function videoModule(count){
     g.fillStyle='#fff';g.font='bold 11px Arial';g.textAlign='center';g.fillText(id,u,v+4);
     if(off){g.beginPath();g.moveTo(u-9,v+9);g.lineTo(u+9,v-9);g.stroke()}
    }else{
-    g.strokeStyle=ink;g.lineWidth=1.3;g.strokeRect(x,y,r-x,d-y);g.fillStyle=ink+'13';g.fillRect(x,y,r-x,d-y);
-    if(!badges.some(([a,b])=>Math.abs(a-x)<82&&Math.abs(b-y)<31)){
-     badges.push([x,y]);g.font='bold 10px Arial';let txt=kind+' '+id;
-     g.fillStyle=ink;g.fillRect(x-1,y-15,g.measureText(txt).width+9,15);g.fillStyle='#021924';g.fillText(txt,x+3,y-4)
+    let wrong=compare&&guess!==kind;
+    if(wrong)ink='#ff937e';
+    g.strokeStyle=ink;g.lineWidth=wrong?2.3:1.3;g.strokeRect(x,y,r-x,d-y);g.fillStyle=ink+'13';g.fillRect(x,y,r-x,d-y);
+    if(wrong||!badges.some(([a,b])=>Math.abs(a-x)<82&&Math.abs(b-y)<31)){
+     badges.push([x,y]);g.font='bold 10px Arial';let txt=(compare?guess:kind)+' '+id;
+     let top=wrong&&id%2?d+2:y-15;g.fillStyle=ink;g.fillRect(x-1,top,g.measureText(txt).width+9,15);g.fillStyle='#021924';g.fillText(txt,x+3,top+11)
     }
    }
   }
-  let key=here.map(o=>o.id).join(',')+'|'+[...excluded].join(',')+'|'+[...visible].join();
+  let key=String(compare)+here.map(o=>o.id+'-'+o.guess).join(',')+'|'+[...excluded].join(',')+'|'+[...visible].join();
   if(lastKey===key)return;lastKey=key;
   let used=here.filter(o=>!excluded.has(o.id)).length;
   $('#status').innerHTML='<strong>'+used+'</strong><small>'+(count?'peti kemas dalam sampel saat ini':'objek sampel ditampilkan')+'</small>';
   $('#breakdown').innerHTML=count?`<div class="row">Penanda awal <b>${here.length}</b></div><div class="row">Dikeluarkan <b>${here.length-used}</b></div>`:Object.keys(colors).map(k=>`<div class="row"><span><i class="dot" style="background:${colors[k]}"></i>${k}</span><b>${visible.has(k)?here.filter(o=>o.kind===k).length:'Nonaktif'}</b></div>`).join('');
+  const errors=here.filter(o=>o.kind!==o.guess);
+  $('#trial').textContent=compare?(here.length?'Prediksi sesuai acuan pada '+(here.length-errors.length)+' dari '+here.length+' kotak. '+errors.map(o=>'ID '+o.id+' • AI memilih '+o.guess.toLowerCase()+', acuan '+o.kind.toLowerCase()+'.').join(' '):'Aktifkan jenis objek untuk membandingkan label.'):'';
   if(count)$('#correct').innerHTML='<option value="">Pilih penanda</option>'+here.map(o=>`<option value="${o.id}">${excluded.has(o.id)?'Pulihkan':'Keluarkan'} ID ${o.id}</option>`).join('')
  }
  function tick(){paint();if(alive&&!video.paused)raf=requestAnimationFrame(tick)}
  function toggle(id){video.pause();if(excluded.has(id))excluded.delete(id);else excluded.add(id);paint()}
+ if(!count)$('#compare').onclick=e=>{compare=!compare;e.currentTarget.setAttribute('aria-pressed',compare);e.currentTarget.textContent=compare?'Kembali ke acuan':'Uji prediksi AI';paint()};
  video.onloadedmetadata=()=>{if(alive){video.currentTime=count?0:4;paint()}};
  video.onseeked=paint;video.ontimeupdate=paint;
  video.onplay=()=>{play.innerHTML=icon('pause');play.setAttribute('aria-label','Jeda');cancelAnimationFrame(raf);tick()};

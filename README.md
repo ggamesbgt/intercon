@@ -21,3 +21,7 @@ Situs statis dalam bahasa Indonesia. Gunakan GitHub Pages dari root cabang main 
 ## Pengembangan
 
 Gunakan Python dengan NumPy dan opencv-python-headless untuk membuat ulang tracks.js melalui perintah `python tools/track.py` dari root proyek. Koordinat awal khusus untuk cuplikan ini. Antarmuka menghitung dan menampilkan data lokal tanpa mengirim data ke layanan lain. Ekspor CSV memakai pemisah titik koma.
+
+### Membandingkan prediksi dengan acuan
+
+Jalankan `python tools/classify.py` setelah membuat tracks.js, dengan scikit-learn terpasang. Model Extra Trees mempelajari ciri warna, tepi, dan rasio sisi dari potongan kotak. Setiap kali satu ID diprediksi, seluruh bingkai dari ID itu dikeluarkan dari pelatihan. Sampel latih diambil dengan penyeimbangan kelas. Hasil disimpan dalam classes.js dan dicocokkan dengan kotak terdekat dalam waktu. Model hanya mengklasifikasikan kotak yang sudah dilacak. Perbandingan menggunakan acuan visual dalam satu klip yang sama, termasuk dua contoh dugaan truk beresolusi rendah. Ini latihan pemeriksaan kesalahan klasifikasi, bukan validasi akurasi lapangan. Modul hitung memakai label acuan agar prediksi yang keliru tidak otomatis mengubah sampel.
