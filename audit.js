@@ -16,7 +16,7 @@ const legacy=tracks.flatMap(([k,s],i)=>{
 });
 let rows=init(),selected=1,mode='photo',area='all',filter='all',editing='',pending=[],drag=null;
 let labels=true,lines=true,plain=false,spin=false,timer,last,undo=[],visible=[],hits=[],handles=[];
-let w,h,ratio,view,angle=-.52,tilt=.9,zoom=1,offset=[0,0],source;
+let w,h,ratio,view,angle=.43,tilt=.68,zoom=1,offset=[0,0],source;
 const active=()=>rows[selected-1],shown=()=>mode==='old'?legacy:rows.filter(r=>(area==='all'||r.zone===area)&&(filter==='all'||type(r)===filter)&&(mode!=='rotate'||!r.side));
 const inside=(p,x,y)=>p.every(([u,v],i)=>{const [a,b]=p[(i+1)%p.length];return (a-u)*(y-v)-(b-v)*(x-u)>=0})||p.every(([u,v],i)=>{const [a,b]=p[(i+1)%p.length];return (a-u)*(y-v)-(b-v)*(x-u)<=0});
 function valid(p){
@@ -43,10 +43,10 @@ function fit(p){
  view={x:(a+c)/2,y:(b+d)/2,k:Math.min(w/(c-a),h/(d-b))};
 }
 function resetView(full=false){
- angle=-.52;tilt=.9;zoom=1;offset=[0,0];
+ angle=.43;tilt=.68;zoom=1;offset=[0,0];
  const ps=shown().flatMap(r=>r.p);
  if(full)fit([[0,0],[640,360]]);
- else if(area==='all'||!ps.length||mode==='old')fit([[-4,135],[644,367]]);
+ else if(area==='all'||!ps.length||mode==='old'){fit([[-4,135],[644,367]]);view.y=Math.min(view.y,363-h/(2*view.k));view.y=Math.max(180,view.y)}
  else{const [a,b,c,d]=bounds(ps);fit([[a-9,b-18],[c+9,d+9]])}
 }
 const proj=([x,y])=>[w/2+(x-view.x)*view.k,h/2+(y-view.y)*view.k];
@@ -113,6 +113,7 @@ function model(g){
 }
 function paint(){
  if(!source||!view)return;
+ $('#magnification').textContent=(mode==='rotate'?zoom:view.k/Math.min(w/648,h/232)).toFixed(1).replace('.',',')+'×';
  const g=ctx;g.setTransform(ratio,0,0,ratio,0,0);g.fillStyle='#061623';g.fillRect(0,0,w,h);g.lineJoin='round';
  hits=[];handles=[];visible=shown();
  if(mode==='rotate'){model(g);return}
@@ -134,8 +135,13 @@ function paint(){
  }
 }
 function resize(){
- const rect=canvas.getBoundingClientRect();w=rect.width;h=rect.height;ratio=Math.min(2.5,devicePixelRatio||1.25);
- canvas.width=w*ratio;canvas.height=h*ratio;resetView();paint()
+ const rect=canvas.getBoundingClientRect(),newRatio=Math.min(2.5,devicePixelRatio||1.25);
+ if(!rect.width||!rect.height||w===rect.width&&h===rect.height&&ratio===newRatio)return;
+ const oldWidth=w;
+ w=rect.width;h=rect.height;ratio=newRatio;
+ canvas.width=w*ratio;canvas.height=h*ratio;
+ if(!view)resetView();else view.k*=w/oldWidth;
+ paint()
 }
 function update(){
  let r=active(),photo=mode==='photo',old=mode==='old',rot=mode==='rotate';
@@ -179,21 +185,21 @@ function switchMode(next){
 for(const k of ['photo','rotate','old'])$('#'+k).onclick=()=>switchMode(k);
 $('#auto').onclick=()=>{if(spin)return stop();spin=true;last=0;$('#auto').textContent='Jeda putaran';timer=requestAnimationFrame(loop)};
 $('#bird').onclick=()=>{stop();tilt=Math.PI/2;angle=0;offset=[0,0];paint()};
-$('#bare').onclick=()=>{plain=!plain;editing='';pending=[];update()};
+$('#bare').onclick=()=>{plain=!plain;editing='';pending=[];resetView(plain);update()};
 $('#labels').onclick=()=>{labels=!labels;plain=false;update()};
 $('#lines').onclick=()=>{lines=!lines;plain=false;update()};
-$('#fit').onclick=()=>{stop();resetView(mode!=='rotate');paint()};
+$('#fit').onclick=()=>{stop();resetView(plain);paint()};
 function pick(id,center=false){
  cancel();selected=id;
  if(active().side&&mode==='rotate')mode='photo';
  if(!shown().includes(active()))area=filter='all';
- if(center&&mode==='photo'){const [x,y]=mid(active().p);view.x=x;view.y=y}
+ if(center&&mode==='photo'){const [x,y]=mid(active().p);if(view.k>1.1*w/648){view.x=x;view.y=y}else resetView()}
  update()
 }
 $('#number').onchange=e=>pick(Number(e.target.value),true);
 function step(dir){let list=shown();if(!list.length)return;let k=list.indexOf(active());pick(list[(k+dir+list.length)%list.length].id,true)}
 $('#prevID').onclick=()=>step(-1);$('#nextID').onclick=()=>step(1);
-$('#ids').onclick=e=>{if(e.target.dataset.id)pick(Number(e.target.dataset.id),true)};
+$('#ids').onclick=e=>{if(e.target.dataset.id){pick(Number(e.target.dataset.id),true);$('#stage').scrollIntoView({block:'center'})}};
 function filterTo(zone,kind){
  cancel();area=zone;filter=kind;
  if(mode==='old'||area==='E'||filter==='side')mode='photo';
@@ -203,11 +209,11 @@ function filterTo(zone,kind){
 }
 $('#legend').onclick=e=>{const b=e.target.closest('button');if(b)filterTo('all',filter===b.dataset.filter?'all':b.dataset.filter)};
 $('#areas').onclick=e=>{if(e.target.dataset.area)filterTo(e.target.dataset.area,'all')};
-function focus(){
+function focusRoof(){
  if(mode==='rotate')switchMode('photo');
  plain=false;const [x,y]=mid(active().p);view={x,y,k:Math.min(w/112,h/68)};update()
 }
-$('#crop').onclick=focus;
+$('#crop').onclick=focusRoof;
 function magnify(f,x=w/2,y=h/2){
  if(mode==='rotate'){zoom=clamp(zoom*f,.5,6)}
  else{const k=view.k;view.k=clamp(k*f,Math.min(w/640,h/360)*.6,42);view.x+=(x-w/2)*(1/k-1/view.k);view.y+=(y-h/2)*(1/k-1/view.k)}
@@ -259,7 +265,7 @@ canvas.onpointerup=e=>{
  if(hit)pick(hit.r.id)
 };
 $('#add').onclick=()=>{const adding=editing!=='add';cancel();if(adding)editing='add';update()};
-$('#adjust').onclick=()=>{const edit=editing!=='edit';cancel();if(edit){focus();editing='edit';lines=true}update()};
+$('#adjust').onclick=()=>{const edit=editing!=='edit';cancel();if(edit){focusRoof();editing='edit';lines=true}update()};
 for(let k of ['yes','no','maybe'])$('#'+k).onclick=()=>{
  cancel();remember();active().state=k;filter='all';persist()
 };

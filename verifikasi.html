@@ -15,7 +15,7 @@
 <section>
 <div id="stage">
 <canvas id="scene" tabindex="0" aria-label="Foto dengan garis dan nomor. Pilih nomor melalui daftar di bawah."></canvas>
-<div id="zoom"><button id="plus" title="Perbesar" aria-label="Perbesar">+</button><button id="minus" title="Perkecil" aria-label="Perkecil">−</button><button id="fit" title="Atur ulang tampilan" aria-label="Atur ulang tampilan">⤢</button></div>
+<div id="zoom"><span id="magnification" style="padding-left:10px;min-width:41px"></span><button id="plus" title="Perbesar" aria-label="Perbesar">+</button><button id="minus" title="Perkecil" aria-label="Perkecil">−</button><button id="fit" title="Atur ulang tampilan" aria-label="Atur ulang tampilan">⤢</button></div>
 <div id="stamp"></div></div>
 <div class="tools ctrls">
 <button id="bare">Foto asli</button><button id="labels" aria-pressed="true">Nomor</button><button id="lines" aria-pressed="true">Garis</button><button id="auto" hidden>Putar 360°</button><button id="bird" hidden>Dari atas</button><button id="crop">Fokus pilihan</button><button id="saveImage">Unduh PNG</button>
@@ -44,4 +44,4 @@
 <details><summary>Metode dan batas pembacaan</summary><p>Frame 102 bila dihitung dari nol, 30 bingkai per detik. Koordinat diukur dari sudut kiri atas gambar 640 × 360. Garis ditelusuri secara visual, bukan keluaran detektor otomatis. Area jauh, unit tertutup, dan bagian yang tidak dapat dipisahkan dibiarkan tanpa nomor. Satu bidang atap terpilih dihitung sekali. Garis putus-putus hanya menggambarkan bagian yang bisa ditelusuri. Bidang di samping tumpukan tidak dihitung agar tidak terjadi penghitungan ganda. Hasil 3D memakai bidang atap bersama dan kamera perkiraan. Ukuran, jarak, dan tinggi tumpukan tidak terkalibrasi. Jangan gunakan angka ini untuk inventaris, TEU, atau tingkat keterisian terminal.</p></details>
 <p class="note">Sumber gambar dari cuplikan YouTube “Jakarta International Container Terminal ( JICT ) Tanjung Priok, Drone View !” milik pengunggah aslinya. <a href="assets/terminal.mp4#t=3.4">Buka video tanpa audio ↗</a></p>
 </main>
-<script src="tracks.js"></script><script src="outlines.js"></script><script src="audit.js"></script></body></html>
+<script src="tracks.js"></script><script src="outlines.js"></script><script src="audit.js?v=2"></script></body></html>
