@@ -1,0 +1,23 @@
+# Intercon | Literasi AI untuk pengelola terminal
+
+[Halaman interaktif](https://ggamesbgt.github.io/intercon/)
+
+Situs statis dalam bahasa Indonesia. Gunakan GitHub Pages dari root cabang main atau buka index.html secara lokal. Tidak memerlukan API, pelacakan pengguna, atau server aplikasi.
+
+## Lima latihan
+
+1. Tampilkan atau sembunyikan contoh peti kemas, gantry crane, dan truk. Algoritme Lucas–Kanade mengikuti titik visual dari kotak acuan yang dipilih terlebih dahulu. Ini demonstrasi pelacakan dengan label awal, bukan detektor otomatis untuk video baru.
+2. Hitung ID sampel per bingkai, koreksi ID, lalu simpan CSV. Satu ID menandai satu contoh visual selama rentang terbatas. Pergantian sampel dan pergerakan kamera memengaruhi hitungan. Hasil tidak mewakili inventaris terminal.
+3. Putar model 3D konseptual yang mengikuti pola blok, lajur, dan crane dalam rekaman. Geometri dan dimensi tidak diukur dari survei.
+4. Ubah keterisian enam blok pada simulasi digital twin. Data tidak terhubung ke TOS. Muat ulang halaman untuk memulihkan data awal.
+5. Bandingkan persentase slot dasar terisi dari skenario modul 4. Ambang warna hanya untuk latihan. Angka tersebut tidak mengukur YOR resmi atau TEU.
+
+## Data dan aset
+
+- Cuplikan video dari pengguna, bersumber dari YouTube dengan judul “Jakarta International Container Terminal ( JICT ) Tanjung Priok, Drone View !”. Durasi 6,9 detik, 640 × 360 pada 30 fps. Audio dihapus. Hak cipta tetap pada pemegang hak masing-masing. Intercon adalah prototipe edukasi independen.
+- Ilustrasi utama dibuat dengan AI. Gambar modul 1–2 diambil dari cuplikan dan diberi contoh anotasi. Gambar modul 3–5 dirender dari model contoh.
+- Plus Jakarta Sans, lisensi SIL Open Font License di assets/OFL.txt.
+
+## Pengembangan
+
+Gunakan Python dengan NumPy dan opencv-python-headless untuk membuat ulang tracks.js melalui perintah `python tools/track.py` dari root proyek. Koordinat awal khusus untuk cuplikan ini. Antarmuka menghitung dan menampilkan data lokal tanpa mengirim data ke layanan lain. Ekspor CSV memakai pemisah titik koma.
