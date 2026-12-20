@@ -1,54 +1,48 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intercon • AI untuk terminal peti kemas</title>
-<meta name="description" content="Jelajahi lima modul interaktif tentang deteksi objek, penghitungan peti kemas, model 3D, digital twin, dan tingkat keterisian lapangan.">
-<meta name="theme-color" content="#07141f">
-<link rel="icon" href="assets/mark.svg"><link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
-</head>
-<body id="beranda">
-<header><div class="wrap nav">
-<a class="logo" href="#beranda"><img alt="" src="assets/mark.svg">INTERCON</a>
-<nav><a href="#beranda" class="active">Beranda</a><a href="#modul">Modul AI</a><a href="#penerapan">Penerapan</a></nav>
-<button class="outline" id="guide"><i data-icon="book"></i>Panduan</button>
-</div></header>
-<main>
-<section class="hero">
-<div class="photo" aria-hidden="true">
-<div class="target crane"><span>Gantry crane</span></div>
-<div class="target box"><span>Peti kemas</span></div>
-<div class="target truck"><span>Truk</span></div>
-</div>
-<div class="wrap lead">
-<div class="eyebrow"><b></b>Literasi AI untuk pengelola terminal</div>
-<h1>Terminal peti kemas<br>lebih cerdas <em>dengan AI.</em></h1>
-<p>Pelajari cara AI membantu mengenali objek, menghitung peti kemas, dan merencanakan penggunaan lapangan penumpukan.</p>
-<div class="buttons"><a class="primary" href="#modul">Jelajahi modul <i data-icon="down"></i></a><button id="watch" class="outline"><i data-icon="play"></i><span>Lihat demo</span></button></div>
-</div>
-<small class="credit">Ilustrasi AI</small>
-</section>
-<section class="wrap section" id="modul">
-<div class="sectionTitle"><h2>Modul interaktif</h2><a class="verifyLink" href="verifikasi.html">Verifikasi foto &amp; 3D ↗</a></div>
-<div class="cards" id="cards"></div>
-</section>
-<section class="wrap section apply" id="penerapan">
-<div><div class="eyebrow"><b></b>Penerapan di terminal</div><h2>Dari rekaman ke keputusan operasional</h2>
-<p>Bagaimana pengelola menguji manfaat AI sebelum menggunakannya dalam satu giliran kerja?</p></div>
-<div class="steps">
-<details open><summary>01 &nbsp; Tentukan apa yang ingin diukur</summary><p>Misalnya, tim ingin mengetahui blok yang masih memiliki ruang. Sepakati arti satu slot, tandai batas blok pada denah, lalu rekam area yang sama dari beberapa sudut. Bedakan jumlah tumpukan, jumlah peti kemas, dan kapasitas dalam TEU.</p></details>
-<details><summary>02 &nbsp; Uji hasil AI bersama operator</summary><p>Bandingkan sampel hasil deteksi dengan hitungan petugas untuk kondisi terang, hujan, dan saat tumpukan saling menutupi. Catat objek yang terlewat, terhitung ganda, atau salah dikenali. Periksa kembali saat kondisi kamera berubah.</p></details>
-<details><summary>03 &nbsp; Cocokkan dengan data terminal</summary><p>Samakan kode blok, waktu rekaman, dan posisi peti kemas dengan Terminal Operating System (TOS). Jika berbeda, minta petugas memeriksa lokasi sebelum mengubah rencana penempatan. Simpan hasil koreksi untuk evaluasi model.</p></details>
-<details><summary>04 &nbsp; Ukur manfaat satu per satu</summary><p>Mulai dari satu blok. Bandingkan waktu pemeriksaan, selisih hitungan, dan jumlah pemindahan ulang dengan periode pembanding yang setara. Pengelola menentukan apakah uji coba layak diperluas.</p></details>
-</div>
-</section>
-</main>
-<footer><div class="wrap"><a class="logo" href="#beranda"><img src="assets/mark.svg" alt="">INTERCON</a><small>Prototipe edukasi independen • Data simulasi</small><a href="#beranda">Kembali ke atas ↑</a></div></footer>
-<dialog id="dialog" aria-labelledby="heading">
-<div class="modalTop"><div><small id="tag"></small><h2 id="heading"></h2></div><button id="close" aria-label="Tutup"><i data-icon="close"></i></button></div>
-<div id="body"></div>
-<div class="bottom" id="bottom"></div>
-</dialog>
-<script src="yard.js"></script><script src="tracks.js"></script><script src="classes.js"></script><script src="app.js?v=3"></script>
-</body></html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>INTERCON | Intelligenc Revenue Assurance (IRA)</title>
+<link rel="stylesheet" href="ira/styles.css"><link rel="icon" href="ira/intercon.webp" type="image/webp"><meta name="description" content="Intelligenc Revenue Assurance (IRA) PT Intercon Terminal Indonesia. Simulasi rekonsiliasi layanan, tagihan dan penerimaan kas.">
+<script>
+function followLegacyLink(){
+ if(['#modul','#beranda','#penerapan'].includes(location.hash)) location.replace('terminal.html'+location.hash)
+}
+followLegacyLink()
+window.addEventListener('hashchange',followLegacyLink)
+</script></head><body>
+<header>
+  <div class="wrap identity">
+    <button id="logo" class="bare" onclick="go(0)" aria-label="Intercon, buka ringkasan"><img src="ira/intercon.webp" alt="INTERCON" width="160" height="49"></button>
+    <div class="company">
+      <strong>PT Intercon Terminal Indonesia</strong>
+      <p class="vision" lang="en">INTERCON — From Container Depot to an AI-Driven Logistics Intelligence Company</p>
+    </div>
+    <div class="tools"><button id="demo" onclick="help()">Data simulasi</button><button id="info" class="bare" aria-label="Panduan dan metode" onclick="help()"></button></div>
+  </div>
+  <div class="wrap bar"><nav id="nav" aria-label="Navigasi dashboard"></nav>
+    <details class="moreModules" id="modules">
+      <summary>Modul AI <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></summary>
+      <div class="moduleList">
+        <a class="intro" href="terminal.html">Literasi AI terminal</a>
+        <a href="terminal.html#video">Video drone</a>
+        <a href="terminal.html#deteksi">Deteksi objek</a>
+        <a href="terminal.html#hitung">Hitung peti kemas</a>
+        <a href="terminal.html#rekonstruksi">Rekonstruksi 3D</a>
+        <a href="terminal.html#digital-twin">Digital twin</a>
+        <a href="terminal.html#kepadatan">Peta kepadatan</a>
+        <a href="verifikasi.html">Verifikasi foto &amp; 3D</a>
+        <a href="terminal.html#penerapan">Penerapan di terminal</a>
+        <a href="terminal.html#panduan">Panduan modul</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap"><div class="head"><h1 id="heading"></h1><div class="filters" id="filters"></div></div><div id="content"></div></main>
+<footer class="wrap"><b>Intelligenc Revenue Assurance (IRA)</b> &nbsp;·&nbsp; Data simulasi<button class="bare" onclick="help()">Panduan &amp; metode</button></footer>
+<dialog id="panel" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div>
+<script src="ira/data.js"></script><script src="ira/app.js"></script><script>
+const modulesMenu = document.getElementById('modules')
+function closeOutside(ev){if(!modulesMenu.contains(ev.target)) modulesMenu.open=false}
+document.addEventListener('click',closeOutside)
+document.addEventListener('focusin', closeOutside)
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape' && modulesMenu.open){modulesMenu.open=false;modulesMenu.querySelector('summary').focus()}
+})
+</script></body></html>

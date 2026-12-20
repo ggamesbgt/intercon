@@ -1,8 +1,14 @@
-# Intercon | Literasi AI untuk pengelola terminal
+# Intercon | Intelligenc Revenue Assurance (IRA)
 
 [Halaman interaktif](https://ggamesbgt.github.io/intercon/)
 
 Situs statis dalam bahasa Indonesia. Gunakan GitHub Pages dari root cabang main atau buka index.html secara lokal. Tidak memerlukan API, pelacakan pengguna, atau server aplikasi.
+
+Dashboard IRA memakai transaksi sintetis untuk tiga depo. Pengguna dapat menelusuri selisih, meninjau bukti simulasi, menguji skenario pembayaran, dan mengekspor CSV. Riwayat disimpan di peramban pengguna. File dashboard berada di folder `ira/`.
+
+## Modul AI terminal
+
+Buka [halaman literasi AI](terminal.html) atau pilih menu **Modul AI** di header IRA. Seluruh demo lama tetap tersedia, termasuk [verifikasi foto dan 3D](verifikasi.html).
 
 ## Lima latihan
 
@@ -35,3 +41,4 @@ Gambar assets/audit.png merupakan bingkai indeks 102 pada video 30 fps. Kecocoka
 Data awal di outlines.js memuat empat titik per bidang dalam piksel sumber. Tanda tanya menunjukkan batas yang belum pasti, S menandai sisi tanpa bukti atap terpisah. Hanya 45 bidang atap dengan dua ujung yang cukup jelas masuk hitungan awal. Ada 86 calon bidang yang perlu ditinjau dan 19 bidang samping. Keseluruhan 150 ID adalah penanda, bukan jumlah peti kemas. Bidang samping tidak ikut dihitung. Pilihan pengguna disimpan di peramban dan diekspor sebagai CSV. Nomor koreksi adalah ID lokal di foto ini.
 
 Tampilan 3D memproyeksikan batas ke bidang atap bersama dan menambahkan ketebalan ilustratif. Bentuk terpotong tetap terpotong. Tidak ada dugaan peti kemas tambahan di bawah tumpukan. Gunakan tombol Fokus pilihan untuk kembali ke bukti visual. Model simulasi enam blok tetap terpisah di modul 3–5.
+

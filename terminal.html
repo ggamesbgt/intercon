@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intercon • AI untuk terminal peti kemas</title>
+<meta name="description" content="Jelajahi lima modul interaktif tentang deteksi objek, penghitungan peti kemas, model 3D, digital twin, dan tingkat keterisian lapangan.">
+<meta name="theme-color" content="#07141f">
+<link rel="icon" href="assets/mark.svg"><link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=3">
+</head>
+<body id="beranda">
+<header><div class="wrap nav">
+<a class="logo" href="./" aria-label="Kembali ke dashboard IRA"><img alt="" src="assets/mark.svg">IRA</a>
+<nav><a href="#beranda" class="active">Beranda</a><a href="#modul">Modul AI</a><a href="#penerapan">Penerapan</a></nav>
+<button class="outline" id="guide"><i data-icon="book"></i>Panduan</button>
+</div></header>
+<main>
+<section class="hero">
+<div class="photo" aria-hidden="true">
+<div class="target crane"><span>Gantry crane</span></div>
+<div class="target box"><span>Peti kemas</span></div>
+<div class="target truck"><span>Truk</span></div>
+</div>
+<div class="wrap lead">
+<div class="eyebrow"><b></b>Literasi AI untuk pengelola terminal</div>
+<h1>Terminal peti kemas<br>lebih cerdas <em>dengan AI.</em></h1>
+<p>Pelajari cara AI membantu mengenali objek, menghitung peti kemas, dan merencanakan penggunaan lapangan penumpukan.</p>
+<div class="buttons"><a class="primary" href="#modul">Jelajahi modul <i data-icon="down"></i></a><button id="watch" class="outline"><i data-icon="play"></i><span>Lihat demo</span></button></div>
+</div>
+<small class="credit">Ilustrasi AI</small>
+</section>
+<section class="wrap section" id="modul">
+<div class="sectionTitle"><h2>Modul interaktif</h2><a class="verifyLink" href="verifikasi.html">Verifikasi foto &amp; 3D ↗</a></div>
+<div class="cards" id="cards"></div>
+</section>
+<section class="wrap section apply" id="penerapan">
+<div><div class="eyebrow"><b></b>Penerapan di terminal</div><h2>Dari rekaman ke keputusan operasional</h2>
+<p>Bagaimana pengelola menguji manfaat AI sebelum menggunakannya dalam satu giliran kerja?</p></div>
+<div class="steps">
+<details open><summary>01 &nbsp; Tentukan apa yang ingin diukur</summary><p>Misalnya, tim ingin mengetahui blok yang masih memiliki ruang. Sepakati arti satu slot, tandai batas blok pada denah, lalu rekam area yang sama dari beberapa sudut. Bedakan jumlah tumpukan, jumlah peti kemas, dan kapasitas dalam TEU.</p></details>
+<details><summary>02 &nbsp; Uji hasil AI bersama operator</summary><p>Bandingkan sampel hasil deteksi dengan hitungan petugas untuk kondisi terang, hujan, dan saat tumpukan saling menutupi. Catat objek yang terlewat, terhitung ganda, atau salah dikenali. Periksa kembali saat kondisi kamera berubah.</p></details>
+<details><summary>03 &nbsp; Cocokkan dengan data terminal</summary><p>Samakan kode blok, waktu rekaman, dan posisi peti kemas dengan Terminal Operating System (TOS). Jika berbeda, minta petugas memeriksa lokasi sebelum mengubah rencana penempatan. Simpan hasil koreksi untuk evaluasi model.</p></details>
+<details><summary>04 &nbsp; Ukur manfaat satu per satu</summary><p>Mulai dari satu blok. Bandingkan waktu pemeriksaan, selisih hitungan, dan jumlah pemindahan ulang dengan periode pembanding yang setara. Pengelola menentukan apakah uji coba layak diperluas.</p></details>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#beranda"><img src="assets/mark.svg" alt="">INTERCON</a><small>Prototipe edukasi independen • Data simulasi</small><a href="#beranda">Kembali ke atas ↑</a></div></footer>
+<dialog id="dialog" aria-labelledby="heading">
+<div class="modalTop"><div><small id="tag"></small><h2 id="heading"></h2></div><button id="close" aria-label="Tutup"><i data-icon="close"></i></button></div>
+<div id="body"></div>
+<div class="bottom" id="bottom"></div>
+</dialog>
+<script src="yard.js"></script><script src="tracks.js"></script><script src="classes.js"></script><script src="app.js?v=3"></script>
+<script>
+const demoLinks=['deteksi','hitung','rekonstruksi','digital-twin','kepadatan']
+function openModuleLink(){
+ const key=location.hash.slice(1)
+ const idx=key==='video'?-1:key==='panduan'?-2:demoLinks.indexOf(key)
+ if(idx===-1 && key!=='video')return
+ history.replaceState(null,'',location.pathname+location.search+'#modul')
+ document.getElementById('modul').scrollIntoView()
+ openDemo(idx)
+}
+window.addEventListener('hashchange',openModuleLink)
+openModuleLink()
+</script>
+</body></html>
+
