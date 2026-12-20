@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 42" fill="#44e6d1"><path d="M20 1 39 11 20 21 1 11Z"/><path d="m1 14 17.5 9.2V41L1 31.6Zm20.5 9.2L39 14v17.6L21.5 41Z" fill="#21c6bf"/><path stroke="#062032" stroke-width="2" d="M6 20v10m6-7v10m16-10v10m6-13v10M8 15 27 5m-13 13L33 8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Intercon</title>
+  <rect width="64" height="64" rx="12" fill="#fff"/>
+  <g fill="none" stroke="#211e1f">
+    <path d="M54 16.5a25 25 0 1 0 0 31" stroke-width="10"/>
+    <path d="M45 22.8a13 13 0 1 0 0 18.4" stroke-width="6"/>
+  </g>
+</svg>
