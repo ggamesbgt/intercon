@@ -1,4 +1,4 @@
-# Intercon | Intelligenc Revenue Assurance (IRA)
+# Intercon | Intelligence Revenue Assurance (IRA)
 
 [Halaman interaktif](https://ggamesbgt.github.io/intercon/)
 

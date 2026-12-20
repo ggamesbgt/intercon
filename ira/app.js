@@ -23,7 +23,7 @@ function select(label,opts,value,fn,ic=''){
  return `<label class="select">${ic?icon(ic):''}<select aria-label="${label}" onchange="${fn}">${opts.map((txt,i)=>`<option value="${i}" ${i===value?'selected':''}>${txt}</option>`).join('')}</select>${icon('down')}</label>`
 }
 let page=0,mon=0,depot=-1,group=0,frequency=0,rows=[],a={},offset=0,view=[],confirmPct=80,payPct=75,delayed,modal=$('panel')
-const names=['Ringkasan','Transaksi','Simulasi','Riwayat'],titles=['Intelligenc Revenue Assurance (IRA)','Rincian transaksi','Simulasi pemulihan','Riwayat peninjauan'],
+const names=['Ringkasan','Transaksi','Simulasi','Riwayat'],titles=['Intelligence Revenue Assurance (IRA)','Rincian transaksi','Simulasi pemulihan','Riwayat peninjauan'],
 metric=['Semua transaksi','Potensi tagihan','Ada tagihan','Ada pembayaran','Piutang terbuka','Tagihan koreksi','Kas dari koreksi']
 const emptyFilter=()=>({scope:0,s:-1,k:-1,issue:-1,status:-1,from:0,to:0,q:'',sort:0})
 let f=emptyFilter()
