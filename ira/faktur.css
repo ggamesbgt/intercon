@@ -1,0 +1,46 @@
+header .bar{flex-wrap:wrap;row-gap:0}
+header #nav button{white-space:nowrap;min-height:46px}
+.fp-strip,.fp-controls{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.fp-strip{padding:14px 20px;font-size:.91rem}
+.fp-strip .tile{background:#fff0da;color:#aa5808}
+.fp-strip .fp-red{font-size:1.38rem;letter-spacing:-.035em;vertical-align:middle;margin-right:5px}
+.fp-strip button{color:var(--teal);border-color:#aed6d1}
+.fp-banner{background:#0c2942;color:white;border-radius:16px;padding:24px 28px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px}
+.fp-banner span,.fp-source{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.94rem}
+.fp-banner .icon,.fp-source{color:#7de9da}
+.fp-banner p,.fp-banner small{color:#d2e4ed;font-size:.88rem}
+.fp-banner small{font-weight:400;letter-spacing:0}
+.fp-context{border-left:1px solid #ffffff40;padding-left:25px}
+.fp-context p{margin-top:6px}
+.fp-source{text-decoration:none}
+.fp-source:hover{text-decoration:underline}
+.fp-controls label{display:inline-flex;gap:8px;align-items:center;color:#445e72;font-size:.85rem}
+.fp-controls .select{background:#fff}
+.fp-main .stat[aria-pressed=true]{border-color:#009587;box-shadow:0 0 0 1px #009587;background:#f1fbf9}
+.fp-red,.fp-main .stat strong.fp-red{color:#b74430}
+.chip.fp-over{background:#ffede9;color:#a53120}
+.fp-count{color:var(--muted);padding:0 22px 14px;font-size:.86rem}
+.fp-info summary{font-weight:600;cursor:pointer}
+.fp-info p{margin-top:10px;color:var(--muted);font-size:.9rem}
+@media(max-width:1190px){
+ header .bar{gap:0 17px;justify-content:flex-start}
+ header #nav{flex:0 0 100%;justify-content:space-between;gap:5px;border-bottom:1px solid var(--line)}
+ header .moduleList{left:0;right:auto}
+}
+@media(max-width:850px){
+ .fp-banner{grid-template-columns:1fr;padding:20px;gap:15px}
+ .fp-context{border:0;border-top:1px solid #ffffff40;padding:14px 0 0}
+ .fp-strip{padding:15px;gap:8px 12px}
+ .fp-strip>.row{width:100%}
+ .fp-main .query{width:100%}
+ .fp-main .query .select{max-width:100%}
+}
+@media(max-width:540px){
+ header #nav{overflow-x:auto;justify-content:space-between;gap:10px}
+ header #nav button{font-size:clamp(.68rem,2.95vw,.8rem);padding-inline:0;min-height:40px}
+ header .bar{column-gap:10px}
+ .fp-controls .acts,.fp-controls .acts label{width:100%;justify-content:space-between}
+ .fp-main .stat{font-size:.8rem}
+ .fp-strip button{width:100%}
+ .fp-count{padding-left:16px}
+}

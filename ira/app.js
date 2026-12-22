@@ -22,23 +22,28 @@ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function select(label,opts,value,fn,ic=''){
  return `<label class="select">${ic?icon(ic):''}<select aria-label="${label}" onchange="${fn}">${opts.map((txt,i)=>`<option value="${i}" ${i===value?'selected':''}>${txt}</option>`).join('')}</select>${icon('down')}</label>`
 }
-let page=0,mon=0,depot=-1,group=0,frequency=0,rows=[],a={},offset=0,view=[],confirmPct=80,payPct=75,delayed,modal=$('panel')
-const names=['Ringkasan','Transaksi','Simulasi','Riwayat'],titles=['Intelligence Revenue Assurance (IRA)','Rincian transaksi','Simulasi pemulihan','Riwayat peninjauan'],
+let page=location.hash==='#faktur-pajak'?4:0,mon=0,depot=-1,group=0,frequency=0,rows=[],a={},offset=0,view=[],confirmPct=80,payPct=75,delayed,modal=$('panel')
+const names=['Ringkasan','Transaksi','Simulasi','Riwayat','Faktur pajak'],titles=['Intelligence Revenue Assurance (IRA)','Rincian transaksi','Simulasi pemulihan','Riwayat peninjauan','Faktur pajak'],
 metric=['Semua transaksi','Potensi tagihan','Ada tagihan','Ada pembayaran','Piutang terbuka','Tagihan koreksi','Kas dari koreksi']
 const emptyFilter=()=>({scope:0,s:-1,k:-1,issue:-1,status:-1,from:0,to:0,q:'',sort:0})
 let f=emptyFilter()
 function go(i,opt={}){
+ if(i===4 || location.hash==='#faktur-pajak'){
+  const hash=i===4?'#faktur-pajak':''
+  if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)
+ }
+ if(i===4){fpState.start=0;if(page!==4)fpState.q=''}
  page=i;offset=0;f={...emptyFilter(),...opt};render();window.scrollTo(0,0)
 }
 function change(d,m){depot=d;mon=m;go(page,page===1?{...f,from:0,to:0,q:''}:{})}
 function render(){
  rows=data.filter(x=>x.m===mon&&(depot<0||x.d===depot)).map(facts);a=totals(rows)
- $('nav').innerHTML=names.map((txt,i)=>`<button ${page===i?'class="active" aria-current="page"':''} onclick="go(${i})">${icon(['overview','list','sim','history'][i])}${txt}</button>`).join('')
+ $('nav').innerHTML=names.map((txt,i)=>`<button ${page===i?'class="active" aria-current="page"':''} onclick="${i===4?'fpOpen()':'go('+i+')'}">${icon(['overview','list','sim','history','file'][i])}${txt}</button>`).join('')
  $('info').innerHTML=icon('help');$('heading').textContent=titles[page]
  $('filters').innerHTML=select('Depo',['Semua depo',...depots],depot+1,'change(+this.value-1,mon)','pin')+
  select('Periode layanan',months.map((m,i)=>i?m+' 2026':'1–20 Des 2026'),mon,'change(depot,+this.value)','calendar')+`<button class="dark" title="Ekspor CSV" aria-label="Ekspor CSV" onclick="download()">${icon('download')}<span>Ekspor CSV</span></button>`
- $('content').innerHTML=[overview,transactions,sim,historyPage][page]()
- if(page===0){charts()}else if(page===1){listRows()}else if(page===2)calc()
+ $('content').innerHTML=[overview,transactions,sim,historyPage,fpTab][page]()
+ if(page===0){charts()}else if(page===1){listRows()}else if(page===2)calc();else if(page===4)fpList()
 }
 function focusLine(){
  if(!a.count)return '<div class="notice gap">Semua selisih telah ditinjau. Periksa piutang terbuka untuk menindaklanjuti pembayaran.</div>'
@@ -57,6 +62,7 @@ function overview(){
  ['clock','Piutang terbuka',a.outstanding,fmt(rows.filter(x=>x.outstanding>0).length)+' transaksi belum lunas',4,'#c36b0c','#fff1df']]
  return `<section class="hero"><div><div class="row">${icon('ai')} Potensi tagihan tambahan</div><div class="amount">${rp(a.gap)}</div><p>${fmt(a.count)} temuan terbuka &nbsp;·&nbsp; ${pct(a.gap,a.value)} dari nilai layanan</p><div class="acts"><button onclick="go(1,{scope:1})">Tinjau temuan</button><button class="ghost" onclick="go(2)">${icon('sim')}Simulasikan pemulihan</button></div></div></section>
  <div class="stats">${st.map(([ic,title,val,desc,scope,c,b])=>`<button class="card stat" title="${rp(val)}" onclick="go(1,{scope:${scope}})"><div class="line"><span class="row"><span class="tile" style="background:${b};color:${c}">${icon(ic)}</span>${title}</span>${icon('right')}</div><strong>${mini(val)}</strong><small>${desc}</small></button>`).join('')}</div>
+ ${fpStrip()}
  <div class="charts"><div class="card pad chart"><div class="line"><h2>Tren selisih tagihan</h2>${select('Interval',['Harian','Mingguan'],frequency,'frequency=+this.value;charts()')}</div><div class="sub">Dalam juta rupiah · pilih titik untuk melihat transaksi</div><div class="trend" id="trend"></div></div>
  <div class="card pad chart"><div class="line"><h2>Komposisi selisih</h2>${select('Kelompok',['Layanan','Depo','Pelanggan','Jenis temuan'],group,'group=+this.value;charts()')}</div><div class="sub">Berdasarkan nilai potensi tagihan</div><div id="donut"></div></div></div>
  ${focusLine()}<div class="card pad gap"><div class="line"><h2>Selisih per depo</h2>${depot!==-1?'<button class="bare" onclick="change(-1,mon)">Semua depo</button>':'<span class="sub">Pilih depo untuk menelusuri temuan</span>'}</div><div class="depots" ${depot!==-1?'style="grid-template-columns:1fr"':''}>${depots.map((d,i)=>{
@@ -156,6 +162,7 @@ function detail(n){
  ${pair('Faktur awal',x.invoice)}${pair('Perhitungan awal',x.original?x.billedQty+' × '+rp(x.billedRate)+' = '+rp(x.original):rp(0))}
  ${x.status===4?pair('Pengecualian yang disetujui','−'+rp(x.delta)):''}
  ${x.corrected?pair('Koreksi KR-'+x.id,rp(x.corrected)):''}
+ ${x.original?fpSteps(fpDocument(x)):''}
  <h3>Rekonsiliasi sekarang</h3>${pair('Nilai layanan bersih',rp(x.value))}${pair('Total tagihan',rp(x.invoiceValue))}${pair('Selisih terbuka',rp(x.gap))}${pair('Kas dari faktur awal',rp(x.cash))}${pair('Kas dari koreksi',rp(x.receipt))}${pair('Piutang terbuka',rp(x.outstanding))}
  ${entries.length?'<h3>Langkah peninjauan</h3>'+entries.map(e=>pair(when(e),statuses[e.status]+(e.note?' · '+safe(e.note):''))).join(''):''}
  <div class="acts"><button onclick="modal.close()">Tutup</button>${page!==1?`<button onclick="modal.close();depot=${x.d};go(1,{s:${x.s}})">Transaksi sejenis</button>`:''}</div>`)
@@ -219,12 +226,13 @@ function help(){
  <h3>1. Temukan sumber selisih</h3><p>Pilih depo atau periode layanan. Klik angka ringkasan, tanggal pada grafik atau segmen diagram untuk membuka transaksi terkait. Persentase diagram menunjukkan porsi nilai rupiah.</p>
  <h3>2. Periksa bukti</h3><p>Buka ID transaksi untuk membandingkan pekerjaan, tarif dan faktur. Konfirmasi selisih, terbitkan tagihan koreksi, lalu catat kas saat pembayaran diterima. Jika tidak layak ditagih, pilih Kecualikan dan catat alasannya.</p>
  <h3>3. Uji asumsi pemulihan</h3><p>Di Simulasi, geser persentase konfirmasi dan pembayaran. Hasilnya berupa proyeksi. Riwayat menampilkan tindakan yang benar-benar Anda pilih dalam demo dan menyediakan reset per periode dan depo.</p>
+ <h3>4. Pantau faktur pajak</h3><p>Pilih Faktur pajak untuk menguji target internal penerbitan dan pengiriman. Buka invoice untuk meninjau tanggal dan transaksi terkait. Dokumen dan target dalam simulasi ini tidak menentukan kepatuhan pajak.</p>
  <h3>Rumus rekonsiliasi</h3><p>Nilai layanan = volume selesai × tarif acuan dikurangi pengecualian yang disetujui. Semua nominal rupiah sebelum PPN.</p><p>Potensi tambahan = nilai layanan bersih dikurangi total tagihan. Piutang terbuka = total tagihan dikurangi kas diterima. Satu transaksi dapat memiliki selisih sekaligus piutang.</p><p>Contoh data mencakup Oktober, November dan 1–20 Desember 2026. Periode mengacu pada tanggal layanan, termasuk koreksi yang dibuat belakangan. Satu transaksi mewakili satu baris pekerjaan. Tindakan disimpan di peramban ini.</p>
  <h3>Pemetaan ke EA Intercon</h3><p>CustomerPrice dan OrdersDetail menjadi acuan tarif dan layanan. EORDetail serta Repair mendukung bukti perbaikan. OfficialReceive dan PaymentAR mewakili tagihan dan penerimaan. Lihat EA hlm. 103–109.</p><p>Ekspor CSV mengikuti tab dan filter aktif. Ekspor Ringkasan berisi seluruh transaksi untuk pilihan saat ini.</p>`)
 }
 function download(){
  let csv=[]
- if(page===2){
+ if(page===4){csv=fpCSV()}else if(page===2){
  csv=[['Skenario','Depo','Periode','Potensi','Konfirmasi (%)','Pembayaran (%)','Koreksi','Tambahan kas','Piutang baru'],...scenarios().map(([t,v,p])=>{let z=projection(a,v,p);return[t,depots[depot]||'Semua',months[mon]+' 2026',a.gap,v,p,z.bill,z.cash,z.remain]})]
  }else if(page===3){
  csv=[['Waktu tindakan','Transaksi','Depo','Tanggal layanan','Tahap','Nilai selisih awal','Catatan'],...events().map(l=>{let x=data[l.n-1];return [when(l),x.id,depots[x.d],dates(x),statuses[l.status],x.delta,l.note]})]
@@ -235,5 +243,8 @@ function download(){
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/csv;charset=utf-8'}));link.download=`Intercon_SIMULASI_${names[page]}_${depots[depot]||'Semua'}_${short[mon]}2026.csv`
  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#faktur-pajak')fpOpen()
+ else if(page===4)go(0)
+})
 render();
-

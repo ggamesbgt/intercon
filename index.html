@@ -26,6 +26,7 @@ header nav{gap:clamp(10px,1.75vw,28px)}
 @media(max-width:1050px){header .bar{flex-wrap:wrap;gap:0 18px;justify-content:flex-start}header nav{flex:0 0 100%;order:0;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}header .moreModules{order:1}header .droneNav{order:2;min-height:42px}.moduleList{left:0;right:auto;max-width:calc(100vw - 32px)}}
 @media(max-width:600px){header .bar{gap:0 11px}header .droneNav{font-size:clamp(.68rem,2.6vw,.8rem);min-height:37px}header .droneNav svg{width:15px;height:15px}header .moreModules{font-size:clamp(.68rem,2.6vw,.8rem)}}
 </style>
+<link rel="stylesheet" href="ira/faktur.css?v=ebc67d45b0">
 </head><body>
 <header>
   <div class="wrap identity">
@@ -59,7 +60,7 @@ header nav{gap:clamp(10px,1.75vw,28px)}
 <main class="wrap"><div class="head"><h1 id="heading"></h1><div class="filters" id="filters"></div></div><div id="content"></div></main>
 <footer class="wrap"><b>Intelligence Revenue Assurance (IRA)</b> &nbsp;·&nbsp; Data simulasi<button class="bare" onclick="help()">Panduan &amp; metode</button></footer>
 <dialog id="panel" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div>
-<script src="ira/data.js"></script><script src="ira/app.js?v=7502a0a366"></script><script>
+<script src="ira/data.js"></script><script src="ira/faktur.js?v=40b9b1bae3"></script><script src="ira/app.js?v=df995d8de5"></script><script>
 const modulesMenu = document.getElementById('modules')
 function closeOutside(ev){if(!modulesMenu.contains(ev.target)) modulesMenu.open=false}
 document.addEventListener('click',closeOutside)
