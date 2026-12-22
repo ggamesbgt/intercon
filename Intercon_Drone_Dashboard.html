@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f19"><meta name="description" content="Command center PT Intercon Terminal Indonesia. Demo pemantauan drone tiga lokasi.">
+<title>Intercon | Drone Command Center</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/intercon-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<style>@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#080f19;--surf:#101b29;--surf2:#111f2e;--border:#243748;--text:#f0f5fb;--muted:#91a7bb;--teal:#45e2ce;--gold:#ffbc69;--blue:#92bffa}
+*{box-sizing:border-box}
+html{min-width:320px;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Jakarta,system-ui,-apple-system,sans-serif;font-size:13px;font-weight:500;line-height:1.55}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.43;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+[hidden]{display:none!important}a{color:inherit;text-decoration:none}
+.top{height:70px;padding:0 clamp(16px,2.4vw,38px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:#0b1520}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:128px;height:37px;padding:7px 9px;object-fit:contain;background:#f5f6f6;border-radius:5px}
+.brand-divider{height:31px;width:1px;background:#344556}
+.brand strong{display:block;font-size:16px;font-weight:800;letter-spacing:.075em;line-height:1.3}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;font-weight:700}
+.top-status{display:flex;align-items:center;gap:24px}
+.replay{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:750;letter-spacing:.07em;color:#9aeee1;white-space:nowrap;padding:6px 9px;border:1px solid #2b5f60;background:#112b32;border-radius:4px;line-height:1.4}
+.replay-dot{width:7px;height:7px;border-radius:100%;background:var(--teal);box-shadow:0 0 9px #45e2ce70}
+.clock{display:grid;line-height:1.3;text-align:right;font-variant-numeric:tabular-nums}
+.clock span{font-size:18px;font-weight:750;letter-spacing:.025em}
+.clock small{color:var(--muted);font-size:10px}
+main{max-width:1920px;margin:0 auto;padding:24px clamp(16px,2.4vw,38px) 26px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.eyebrow{font-weight:800;font-size:10px;color:var(--teal);letter-spacing:.13em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.5vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1.18;margin:6px 0}
+.hero p{color:var(--muted);font-size:13px;font-weight:600}
+.hero p span{color:var(--teal);margin:0 3px}
+.summary{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;background:#0d1824;overflow:hidden;flex-shrink:0}
+.summary-cell{min-width:132px;padding:11px 15px;border-left:1px solid var(--border)}
+.summary-cell:first-child{border:0}
+.summary-cell small{display:block;color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.06em}
+.summary-cell strong{display:block;font-size:24px;line-height:1.35;font-weight:800;font-variant-numeric:tabular-nums;color:var(--teal)}
+.summary-cell strong em{font-style:normal;font-size:12px;color:#a6bac9;font-weight:600}
+.summary-cell strong.summary-text{font-size:19px;color:var(--text);padding-top:3px}
+.summary-text i{font-style:normal;color:var(--muted)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:#101c29;border:1px solid var(--border);border-radius:9px 9px 0 0;margin-bottom:14px}
+.toolbar-title{display:flex;gap:10px;align-items:center}
+.monitor-symbol{color:var(--teal);font-size:22px;line-height:1}
+.toolbar-title strong{display:block;font-weight:750;font-size:13px}
+.toolbar-title small{display:block;color:var(--muted);font-size:10px}
+.toolbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tool{min-height:32px;padding:6px 10px;border-radius:5px;border:1px solid #304858;background:#152635;color:#dce9f6;font-size:11px;font-weight:700;white-space:nowrap}
+.tool:hover:not(:disabled){background:#254252;border-color:#588c98}
+.tool.primary{color:#021c21;background:var(--teal);border-color:var(--teal)}
+.tool.primary:hover:not(:disabled){background:#8bf2e6}
+.speed-label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:10px}
+.speed-label select{background:#0b1824;border:1px solid #304858;color:var(--text);font-size:11px;padding:6px;border-radius:5px}
+.notice{color:#f5ce92;background:#332a20;border:1px solid #6e5230;padding:9px 12px;margin-bottom:12px;border-radius:6px;font-size:12px}
+.camera-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.camera{min-width:0;display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--border);border-radius:9px;overflow:hidden;--camera-accent:var(--teal)}
+.camera.thermal{--camera-accent:var(--gold)}
+.camera-head{padding:13px 13px 12px;display:flex;justify-content:space-between;gap:9px;align-items:center}
+.camera-title{display:flex;gap:9px;align-items:center;min-width:0}
+.cam-id{height:33px;min-width:34px;border-radius:5px;background:#172f3b;border:1px solid #345763;display:grid;place-items:center;font-size:11px;letter-spacing:.05em;font-weight:800;color:var(--camera-accent)}
+.camera.thermal .cam-id{background:#322a25;border-color:#6b4b38}
+.camera-head h2{font-size:18px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
+.camera-head small{color:var(--muted);font-size:10px;line-height:1.4;display:block;margin-top:2px}
+.camera-state{font-size:9px;font-weight:750;color:#9eb1c1;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.camera-state::before{content:'';width:6px;height:6px;border-radius:50%;background:#7890a0}
+.camera-state.playing{color:var(--teal)}
+.camera-state.playing::before{background:var(--teal);box-shadow:0 0 8px #45e2ce66}
+.camera-state.error{color:#ff9292}.camera-state.error::before{background:#ff9292}
+.feed{position:relative;isolation:isolate;aspect-ratio:16/9;background:#03080c;margin:0 10px;border:1px solid #304859;border-radius:6px;overflow:hidden}
+.feed video{display:block;width:100%;height:100%;object-fit:contain}
+.feed-tags{pointer-events:none;position:absolute;left:8px;top:8px;right:8px;display:flex;justify-content:space-between;align-items:start;gap:8px}
+.feed-tag{font-size:9px;letter-spacing:.07em;font-weight:750;padding:4px 7px;border-radius:3px;background:#060c14d9;border:1px solid #ffffff35;color:#f2f5f7}
+.feed-tag.mode{color:var(--camera-accent)}
+.feed-info{pointer-events:none;position:absolute;left:0;bottom:0;right:0;padding:16px 9px 7px;display:flex;justify-content:space-between;align-items:end;background:linear-gradient(transparent,#000a);color:#fff;font-size:10px;font-weight:750;text-shadow:0 1px 4px #000}
+.feed-info .rec-time{font-variant-numeric:tabular-nums;font-family:monospace;font-size:11px}
+.feed-error{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#060c15e0;color:#ffb5b5;padding:16px}
+.seek{padding:8px 12px 3px;display:flex;align-items:center;gap:8px}
+.cam-play{width:30px;height:28px;min-width:30px;padding:0;border-radius:5px;border:1px solid #304858;background:#152635;font-size:12px}
+.cam-play:hover{background:#254252}
+input[type=range]{height:5px;flex:1;min-width:0;accent-color:var(--camera-accent,var(--teal));cursor:pointer}
+.seek .stamp{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.camera-actions{display:flex;gap:6px;padding:8px 12px 11px}
+.camera-actions .tool{flex:1;min-width:0;text-align:center;font-size:10px;padding:5px 7px;min-height:30px}
+.camera-actions .inspect-action{color:var(--camera-accent);background:#15313b;border-color:#345967}
+.analysis{border-top:1px solid var(--border);padding:12px 13px 13px;flex:1;display:flex;flex-direction:column}
+.analysis-title{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 11px}
+.analysis-title h3{font-size:12px;font-weight:800;letter-spacing:.005em}
+.analysis-title span{color:var(--muted);font-size:9px;font-weight:650}
+.scene{background:#0c1723;border-left:3px solid var(--camera-accent);padding:10px 10px 10px 11px;border-radius:0 5px 5px 0;min-height:98px}
+.scene-kicker{display:flex;justify-content:space-between;gap:4px;align-items:center;color:var(--camera-accent);font-size:9px;font-weight:800;letter-spacing:.07em}
+.scene-time{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:0}
+.scene strong{display:block;font-size:13px;font-weight:750;margin-top:4px}
+.scene p{font-size:11px;color:#b7c6d6;margin-top:3px;line-height:1.5}
+.metrics{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:6px;margin-top:11px;overflow:hidden}
+.metric{padding:8px 10px;min-width:0}
+.metric+.metric{border-left:1px solid var(--border)}
+.metric span{display:block;font-size:9px;color:var(--muted)}
+.metric strong{font-size:21px;font-weight:800;letter-spacing:-.04em;color:var(--camera-accent);font-variant-numeric:tabular-nums;line-height:1.25}
+.metric small{font-size:10px;color:var(--muted);font-weight:600;margin-left:3px}
+.graph-holder{margin-top:11px}
+.graph-heading{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:750;color:#c6d5e3}
+.graph-heading small{font-size:9px;color:var(--muted);font-weight:600}
+.spark{display:flex;align-items:flex-end;gap:2px;height:40px;border-bottom:1px solid #405566;padding-top:4px;margin-top:4px}
+.spark button{flex:1;min-width:2px;padding:0;background:#355767;border:0;border-radius:2px 2px 0 0;opacity:.8}
+.spark button.active,.spark button:hover{background:var(--camera-accent);opacity:1}
+.graph-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:3px}
+.ai{border-top:1px solid var(--border);margin-top:11px;padding-top:10px}
+.ai h4{font-size:11px;font-weight:800;margin:0 0 5px;color:#dfeaf6}
+.ai p{font-size:11px;color:#adbed0;line-height:1.5}
+.ai p::before{content:'›';color:var(--camera-accent);font-weight:800;display:inline-block;margin-right:6px}
+.command-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:100%;border:1px solid var(--border);border-left:3px solid #59939b;background:#0e1a27;border-radius:7px;margin-top:16px;padding:10px 13px}
+.command-summary strong{font-size:11px;font-weight:750;color:#deecf9}
+.command-summary p{color:var(--muted);font-size:11px;line-height:1.55;margin-top:3px;max-width:1160px}
+footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding:13px clamp(16px,2.4vw,38px);color:#7990a5;font-size:10px}
+dialog{width:min(1000px,95vw);max-height:94vh;background:#101c29;color:var(--text);border:1px solid #2f4758;border-radius:12px;padding:17px;overflow:auto;box-shadow:0 12px 100px #000b}
+dialog::backdrop{background:#01060bd9;backdrop-filter:blur(3px)}
+.inspect-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.inspect-head h2{font-size:22px;letter-spacing:-.04em}
+.inspect-frame{position:relative;aspect-ratio:16/9;max-height:62vh;width:auto;margin:auto;background:#030609;overflow:hidden}
+.inspect-frame video{display:block;width:100%;height:100%;object-fit:contain}
+#inspect-overlay{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.point{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;background:#36e2cf;color:#082027;border:2px solid white;border-radius:50%;font-weight:800;font-size:12px;display:grid;place-items:center;pointer-events:none;box-shadow:0 1px 4px #000}
+.inspect-seek,.inspect-controls{display:flex;align-items:center;gap:8px;margin-top:10px}
+.inspect-seek span,.inspect-controls span{font-size:11px;font-variant-numeric:tabular-nums;color:var(--teal);white-space:nowrap}
+.inspect-controls{flex-wrap:wrap}
+#inspect-hint{color:var(--muted);font-size:11px;margin-top:8px}
+@media(min-width:1680px){body{font-size:14px}.analysis{padding:15px 16px}.scene{min-height:105px}.analysis-title h3{font-size:14px}.scene strong{font-size:15px}.scene p,.ai p{font-size:12px}.camera-head h2{font-size:21px}.toolbar-title strong{font-size:14px}.tool{font-size:12px}.feed-tags .feed-tag{font-size:11px}}
+@media(max-width:1040px){.summary-cell{min-width:100px;padding:9px 10px}.summary-cell small{font-size:8px}.summary-cell strong{font-size:21px}.camera-head{padding:10px}.camera-head h2{font-size:16px}.camera-head small{font-size:9px}.camera-title{gap:6px}.camera-state{font-size:8px}.camera-head .cam-id{height:29px;min-width:28px;font-size:10px}.analysis{padding:10px}.camera-actions .tool{font-size:9px}.scene{min-height:116px}.seek .stamp{font-size:9px}.toolbar-actions{justify-content:flex-end}.toolbar-title small{font-size:9px}}
+@media(max-width:800px){.hero{align-items:flex-start;flex-direction:column;gap:13px}.summary{width:100%}.summary-cell{flex:1}.toolbar{align-items:flex-start;flex-direction:column}.toolbar-actions{justify-content:flex-start;width:100%}.camera-grid{grid-template-columns:1fr;gap:16px}.camera-head{padding:13px}.camera-head h2{font-size:19px}.camera-head small{font-size:10px}.camera-state{font-size:10px}.camera-title{gap:9px}.analysis{padding:13px}.scene{min-height:0}.camera-actions .tool{font-size:11px}.camera-actions{padding:8px 12px 13px}.command-summary{align-items:start;flex-direction:column;gap:8px}.top-status{gap:9px}.clock{display:none}.brand img{width:105px;height:34px}.top{height:60px}.brand strong{font-size:14px}.brand small{font-size:8px}.brand-divider{height:26px}.top-status .replay{font-size:8px}.top{padding-inline:12px}.brand{gap:7px}}
+@media(max-width:450px){main{padding:17px 10px}.top-status .replay{max-width:100px;white-space:normal;line-height:1.4;font-size:8px}.toolbar .tool{font-size:10px;padding:6px 8px}.summary-cell{min-width:0;padding:8px}.summary-cell strong.summary-text{font-size:16px}.summary-cell strong{font-size:20px}.summary-cell small{font-size:8px}.speed-label span{display:none}footer{flex-direction:column}.inspect-controls span{margin-top:6px}dialog{padding:11px}}
+/* Keep all three feeds and their analysis within a typical monitoring display. */
+@media(min-width:801px){
+.top{height:61px}
+main{padding-top:18px}
+.hero{margin-bottom:15px}
+h1{font-size:clamp(25px,2.35vw,37px);margin:4px 0}
+.toolbar{padding-block:8px;margin-bottom:11px}
+.camera-head{padding-block:10px}
+.seek{padding-top:6px}
+.camera-actions{padding-top:6px;padding-bottom:8px}
+.analysis{padding-top:10px;padding-bottom:11px}
+.analysis-title{margin-bottom:8px}
+.scene{min-height:78px;padding-block:8px}
+.metrics{margin-top:8px}
+.metric{padding-block:6px}
+.graph-holder{margin-top:8px}
+.spark{height:32px}
+.ai{margin-top:8px;padding-top:7px}
+.command-summary{margin-top:12px}
+}
+.cam-play{font-family:Arial,sans-serif}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="./" aria-label="Kembali ke Ringkasan IRA" title="Kembali ke Ringkasan IRA"><img src="ira/intercon.webp" alt="INTERCON"><span class="brand-divider"></span><div><strong>IRA</strong><small>DRONE INTELLIGENCE</small></div></a>
+ <div class="top-status"><span class="replay"><span class="replay-dot"></span> SIMULASI COMMAND CENTER</span><div class="clock"><span id="clock">--:--:--</span><small>WIB · waktu lokal</small></div></div>
+</header>
+<main id="modul">
+ <section class="hero">
+  <div><div class="eyebrow">PT INTERCON TERMINAL INDONESIA</div><h1>Drone Operations Center</h1><p>Belawan <span>·</span> Cakung <span>·</span> Panjang</p></div>
+  <div class="summary">
+   <div class="summary-cell"><small>KAMERA MEMUTAR</small><strong id="playing-count">0<em>/3</em></strong></div>
+   <div class="summary-cell"><small>ARSIP VIDEO</small><strong>74<em> detik</em></strong></div>
+   <div class="summary-cell"><small>MODE</small><strong class="summary-text">RGB <i>+</i> IR</strong></div>
+  </div>
+ </section>
+ <div class="toolbar">
+  <div class="toolbar-title"><span class="monitor-symbol">▥</span><div><strong>Multi-camera monitoring</strong><small>Replay serentak · audio nonaktif</small></div></div>
+  <div class="toolbar-actions">
+   <button class="tool primary" id="play-all">❚❚ &nbsp; Jeda semua</button>
+   <button class="tool" id="restart-all">↻ &nbsp; Ulangi</button>
+   <label class="speed-label"><span>Kecepatan</span><select id="speed" aria-label="Kecepatan pemutaran"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+   <button class="tool" id="fullscreen">⛶ &nbsp; Layar penuh</button>
+  </div>
+ </div>
+ <div id="play-notice" class="notice" hidden></div>
+ <section class="camera-grid" id="cameras" aria-label="Tiga kamera drone dan analisis masing-masing"></section>
+ <section class="command-summary">
+  <div><strong>Catatan operator</strong><p>Ketiga cuplikan digunakan sebagai contoh visual. Penempatan nama lokasi belum terverifikasi. Analisis adegan mengikuti anotasi rekaman, sedangkan grafik intensitas visual dihitung dari piksel video. Video termal adalah simulasi RGB tanpa sensor suhu.</p></div>
+  <span class="replay">ARSIP · BUKAN LIVE FEED</span>
+ </section>
+</main>
+<footer><a href="./">← Kembali ke Ringkasan IRA</a><span>Prototipe literasi AI · Pemantauan tiga lokasi</span></footer>
+<dialog id="inspect" aria-labelledby="inspect-title">
+ <div class="inspect-head"><div><div class="eyebrow">VERIFIKASI FRAME</div><h2 id="inspect-title">Inspeksi kamera</h2></div><button class="tool" id="inspect-close" aria-label="Tutup">✕</button></div>
+ <div class="inspect-frame" id="inspect-frame"><video id="inspect-video" muted playsinline preload="metadata"></video><div id="inspect-overlay" hidden></div></div>
+ <div class="inspect-seek"><button id="inspect-play" class="tool" aria-label="Putar atau jeda">▶</button><input type="range" min="0" max="1000" value="0" id="inspect-range" aria-label="Posisi video"><span id="inspect-time">00:00</span></div>
+ <div class="inspect-controls"><button class="tool primary" id="inspect-mark">＋ Tandai objek</button><button class="tool" id="inspect-undo" disabled>↶ Urungkan</button><button class="tool" id="inspect-clear" disabled>Hapus tanda</button><button class="tool" id="inspect-save">↓ Simpan frame</button><span id="inspect-count">0 tanda manual</span></div>
+ <p id="inspect-hint">Jeda video untuk memberi nomor objek yang terlihat, lalu simpan frame untuk verifikasi.</p>
+</dialog>
+<script>(() => {
+'use strict';
+const media={"poster-3.jpg":"assets/drone/poster-3.jpg","poster-1.jpg":"assets/drone/poster-1.jpg","video-1.mp4":"assets/drone/video-1.mp4","video-2.mp4":"assets/drone/video-2.mp4","poster-2.jpg":"assets/drone/poster-2.jpg","video-3-thermal.mp4":"assets/drone/video-3-thermal.mp4"};
+const profiles=[{"duration":37.704333,"luma":[49,50,42,40,40,40,41,42,43,40,43,45,45,44,44,45,46,46,47,47,47,47,47,47,47,47,47,46,47,47,47,47,47,47,47,47,48,47]},{"duration":10.32,"luma":[62,58,52,47,42,38,34,30,28,26]},{"duration":25.966667,"luma":[24,26,26,28,33,32,33,23,29,29,28,29,31,23,24,23,27,13,6,20,21,21,21,21,21,22]}];
+const config=[
+ {name:'Belawan',file:'video-1.mp4',poster:'poster-1.jpg',mode:'RGB',type:'Operasi crane',scenes:[
+  [0,'Crane & spreader','Spreader dan tumpukan peti kemas terlihat dari sudut dekat.'],
+  [11,'Tumpukan peti kemas','Pandangan melebar sehingga susunan tumpukan dan area di bawah crane lebih terlihat.'],
+  [22,'Akses kendaraan','Jalur kendaraan terlihat di sisi kanan area penumpukan.'],
+  [33,'Pandangan atas','Crane, tumpukan, dan akses kendaraan terlihat dalam satu frame.']
+ ],ai:'Lacak pergerakan alat dan peti kemas. Verifikasi interaksi kendaraan di jalur operasi.'},
+ {name:'Cakung',file:'video-2.mp4',poster:'poster-2.jpg',mode:'RGB',type:'Panorama yard',scenes:[
+  [0,'Cahaya senja','Susunan blok, crane, dan koridor operasi terlihat dari panorama drone.'],
+  [3,'Peralihan cahaya','Pencahayaan sekitar berkurang pada rekaman timelapse.'],
+  [6,'Penerangan yard','Lampu area operasi semakin menonjol ketika cahaya sekitar berkurang.'],
+  [9,'Kondisi malam','Visibilitas peti kemas berkurang dibandingkan awal rekaman.']
+ ],ai:'Analisis visibilitas blok dan evaluasi konsistensi deteksi objek ketika pencahayaan berubah.'},
+ {name:'Panjang',file:'video-3-thermal.mp4',poster:'poster-3.jpg',mode:'IR SIMULASI',type:'Simulasi thermal',scenes:[
+  [0,'Lorong peti kemas','Palet warna termal simulasi memperjelas kontras antarpermukaan.'],
+  [8,'Area crane','Crane dan lapangan penumpukan muncul dalam palet inframerah simulasi.'],
+  [12,'Struktur crane','Detail struktur dan area operasi terlihat dengan kontras warna.'],
+  [20,'Dermaga & kapal','Panorama kapal dan dermaga ditampilkan dalam palet termal.']
+ ],ai:'Uji konsep peninjauan anomali termal. Suhu dan hotspot aktual memerlukan sensor terkalibrasi.'}
+];
+const $=id=>document.getElementById(id);
+const tc=t=>String(Math.floor((Number.isFinite(t)?t:0)/60)).padStart(2,'0')+':'+String(Math.floor((Number.isFinite(t)?t:0)%60)).padStart(2,'0');
+const fmt=t=>Math.round(t)+' dtk';
+const cards=[];
+function tickClock(){$('clock').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date()).replaceAll('.',':')}
+tickClock();setInterval(tickClock,1000);
+for(let i=0;i<config.length;i++){
+ const c=config[i],p=profiles[i];
+ const card=document.createElement('article');card.className='camera'+(i===2?' thermal':'');card.innerHTML=`
+  <div class="camera-head"><div class="camera-title"><span class="cam-id">0${i+1}</span><div><h2>${c.name}</h2><small>PT Intercon Terminal Indonesia</small></div></div><span class="camera-state">MEMUAT</span></div>
+  <div class="feed"><video aria-label="Rekaman contoh drone ${c.name}" muted playsinline autoplay loop preload="auto"></video><div class="feed-tags"><span class="feed-tag mode">${c.mode}</span><span class="feed-tag">REPLAY</span></div><div class="feed-info"><span>${c.type}</span><span class="rec-time">00:00</span></div><div class="feed-error" hidden>Rekaman tidak dapat diputar.<button class="tool retry">Coba lagi</button></div></div>
+  <div class="seek"><button class="cam-play" aria-label="Putar atau jeda kamera ${c.name}">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Posisi video ${c.name}"><span class="stamp">00:00 / ${tc(p.duration)}</span></div>
+  <div class="camera-actions"><button class="tool inspect-action">⤢ &nbsp; Inspeksi frame</button><button class="tool snap-action">↓ &nbsp; Simpan gambar</button></div>
+  <div class="analysis">
+   <div class="analysis-title"><h3>Analisis visual</h3><span>ANOTASI ADEGAN</span></div>
+   <div class="scene"><div class="scene-kicker"><span>ADEGAN AKTIF</span><span class="scene-time">00:00</span></div><strong class="scene-name"></strong><p class="scene-note"></p></div>
+   <div class="metrics"><div class="metric"><span>Intensitas piksel</span><strong class="brightness">—</strong><small>%</small></div><div class="metric"><span>Durasi cuplikan</span><strong>${p.duration.toFixed(1).replace(".",",")}</strong><small>detik</small></div></div>
+   <div class="graph-holder"><div class="graph-heading"><span>Profil kecerahan</span><small>1 sampel/detik</small></div><div class="spark" aria-label="Grafik intensitas piksel sampel video"></div><div class="graph-labels"><span>00:00</span><span>${tc(p.duration)}</span></div></div>
+   <div class="ai"><h4>Potensi analitik AI</h4><p>${c.ai}</p></div>
+  </div>`;
+ $('cameras').append(card);
+ const q=s=>card.querySelector(s),v=q('video'),range=q('input'),state=q('.camera-state'),play=q('.cam-play');
+ const entry={i,c,p,card,v,q,range,play,state,playing:false,wanted:true,scene:-1,sample:-1,scrubbing:false};cards.push(entry);
+ q('.spark').innerHTML=p.luma.map((l,t)=>`<button style="height:${Math.max(3,l)}%" title="${tc(t)} · ${l}%" aria-label="Ke ${tc(t)}, intensitas ${l} persen" data-t="${t}"></button>`).join('');
+ q('.spark').querySelectorAll('button').forEach(b=>b.onclick=()=>seek(entry,+b.dataset.t));
+ q('.inspect-action').onclick=()=>openInspector(entry);
+ q('.snap-action').onclick=()=>saveFrame(entry.v,entry,[]);
+ q('.retry').onclick=()=>{q('.feed-error').hidden=true;v.load();start(entry)};
+ play.onclick=()=>{if(v.paused){start(entry)}else{entry.wanted=false;v.pause()}};
+ range.addEventListener('input',()=>{entry.scrubbing=true;seek(entry,Number(range.value)/1000*(v.duration||p.duration));});
+ range.addEventListener('change',()=>{entry.scrubbing=false;update(entry);});
+ range.addEventListener('pointerup',()=>{entry.scrubbing=false});
+ v.addEventListener('playing',()=>{entry.playing=true;play.textContent='❚❚';setState(entry,'MEMUTAR','playing');updateGlobal()});
+ v.addEventListener('pause',()=>{entry.playing=false;play.textContent='▶';setState(entry,'DIJEDA');updateGlobal()});
+ v.addEventListener('waiting',()=>{entry.playing=false;if(!v.paused)setState(entry,'MEMUAT');updateGlobal()});
+ v.addEventListener('loadeddata',()=>{q('.feed-error').hidden=true;update(entry)});
+ v.addEventListener('timeupdate',()=>update(entry));
+ v.addEventListener('seeked',()=>update(entry));
+ v.addEventListener('error',()=>{entry.playing=false;q('.feed-error').hidden=false;setState(entry,'GANGGUAN','error');updateGlobal()});
+ v.muted=true;v.loop=true;v.poster=media[c.poster];v.src=media[c.file];
+ update(entry);
+}
+function setState(x,label,cls=''){x.state.textContent=label;x.state.className='camera-state'+(cls?' '+cls:'')}
+function updateGlobal(){
+ const running=cards.filter(x=>x.playing).length;
+ $('playing-count').innerHTML=running+'<em>/3</em>';
+ $('play-all').textContent=cards.some(x=>!x.v.paused)?'❚❚  Jeda semua':'▶  Putar semua';
+}
+function start(x){
+ x.wanted=true;x.v.muted=true;
+ let p=x.v.play();
+ if(p&&p.catch)p.catch(e=>{if(e.name==='AbortError'||!x.wanted)return;setState(x,'SIAP DIPUTAR');$('play-notice').hidden=false;$('play-notice').textContent='Pemutaran otomatis dibatasi browser. Tekan Putar semua untuk memulai ketiga kamera.';updateGlobal()});
+}
+function seek(x,t){if(x.v.readyState>=1)x.v.currentTime=Math.min(Math.max(0,t),Math.max(0,x.v.duration-.04));update(x)}
+function update(x){
+ const t=x.v.currentTime||0,p=x.p,c=x.c,d=x.v.duration||p.duration;
+ const s=c.scenes.reduce((a,[start],j)=>t>=start?j:a,0);
+ if(s!==x.scene){x.scene=s;x.q('.scene-name').textContent=c.scenes[s][1];x.q('.scene-note').textContent=c.scenes[s][2];x.q('.scene-time').textContent=tc(c.scenes[s][0]);}
+ const n=Math.min(p.luma.length-1,Math.floor(t));
+ if(n!==x.sample){x.sample=n;x.q('.brightness').textContent=p.luma[n];x.q('.spark').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===n))}
+ x.q('.rec-time').textContent=tc(t);x.q('.stamp').textContent=tc(t)+' / '+tc(d);
+ if(!x.scrubbing)x.range.value=Math.round(Math.min(1,t/d)*1000);
+}
+$('play-all').onclick=()=>{
+ $('play-notice').hidden=true;
+ if(cards.some(x=>!x.v.paused)){cards.forEach(x=>{x.wanted=false;x.v.pause()})}
+ else cards.forEach(start);
+ updateGlobal();
+};
+$('restart-all').onclick=()=>{cards.forEach(x=>{seek(x,0);start(x)});$('play-notice').hidden=true;updateGlobal()};
+$('speed').onchange=()=>cards.forEach(x=>x.v.playbackRate=Number($('speed').value));
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error()}catch{$('play-notice').hidden=false;$('play-notice').textContent='Mode layar penuh tidak tersedia di browser ini. Gunakan mode layar penuh browser.'}};
+document.addEventListener('fullscreenchange',()=>$('fullscreen').textContent=document.fullscreenElement?'⛶  Keluar layar penuh':'⛶  Layar penuh');
+function message(msg){$('play-notice').hidden=false;$('play-notice').textContent=msg}
+function saveFrame(v,x,points){
+ if(v.readyState<2){message('Tunggu hingga frame kamera '+x.c.name+' tersedia.');return}
+ const canvas=document.createElement('canvas');canvas.width=v.videoWidth;canvas.height=v.videoHeight+40;
+ const ctx=canvas.getContext('2d');ctx.drawImage(v,0,0);
+ const r=Math.max(10,canvas.width/64);
+ points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*v.videoHeight,r,0,Math.PI*2);ctx.fillStyle='#44e6d2';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#071420';ctx.font='bold '+Math.round(r)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,p.x*canvas.width,p.y*v.videoHeight)});
+ ctx.fillStyle='#071420';ctx.fillRect(0,v.videoHeight,canvas.width,40);ctx.fillStyle='#fff';ctx.font='12px Arial';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Intercon '+x.c.name+' | '+tc(v.currentTime)+' | '+points.length+' tanda manual',9,v.videoHeight+6);ctx.font='10px Arial';ctx.fillText('Contoh visual | lokasi belum terverifikasi | '+x.c.mode,9,v.videoHeight+22);
+ canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='intercon-'+x.c.name.toLowerCase()+'-'+tc(v.currentTime).replace(':','-')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png');
+}
+const dlg=$('inspect'),iv=$('inspect-video'),overlay=$('inspect-overlay');
+let inspector=null,points=[],marking=false;
+function openInspector(x){
+ inspector=x;const time=x.v.currentTime;iv.pause();iv.src=media[x.c.file];iv.poster=media[x.c.poster];iv.muted=true;iv.loop=false;
+ $('inspect-title').textContent='Inspeksi kamera '+x.c.name;
+ resetMarks();dlg.showModal();iv.addEventListener('loadedmetadata',()=>{if(inspector===x)iv.currentTime=Math.min(time,Math.max(0,iv.duration-.04))},{once:true});
+}
+function resetMarks(){marking=false;points=[];overlay.hidden=true;overlay.style.pointerEvents='none';$('inspect-mark').textContent='＋ Tandai objek';$('inspect-hint').textContent='Jeda video untuk memberi nomor objek yang terlihat, lalu simpan frame untuk verifikasi.';paintPoints()}
+function paintPoints(){overlay.innerHTML='';points.forEach((p,i)=>{const e=document.createElement('span');e.className='point';e.textContent=i+1;e.style.left=p.x*100+'%';e.style.top=p.y*100+'%';overlay.append(e)});$('inspect-count').textContent=points.length+' tanda manual';$('inspect-undo').disabled=!points.length;$('inspect-clear').disabled=!points.length}
+$('inspect-close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{iv.pause();iv.removeAttribute('src');iv.load();inspector=null;resetMarks()});
+function adjustOverlay(){
+ const f=$('inspect-frame').getBoundingClientRect();
+ if(!iv.videoWidth||!f.width||!f.height)return;
+ const scale=Math.min(f.width/iv.videoWidth,f.height/iv.videoHeight),w=iv.videoWidth*scale,h=iv.videoHeight*scale;
+ Object.assign(overlay.style,{left:(f.width-w)/2+'px',top:(f.height-h)/2+'px',width:w+'px',height:h+'px',right:'auto',bottom:'auto'});
+}
+window.addEventListener('resize',adjustOverlay);iv.addEventListener('loadeddata',adjustOverlay);
+$('inspect-mark').onclick=()=>{
+ if(iv.readyState<2)return;
+ if(marking){marking=false;overlay.style.pointerEvents='none';$('inspect-mark').textContent='＋ Tandai objek';return}
+ iv.pause();marking=true;adjustOverlay();overlay.hidden=false;overlay.style.pointerEvents='auto';$('inspect-mark').textContent='Selesai menandai';$('inspect-hint').textContent='Klik peti kemas atau objek pada frame untuk membuat label bernomor.';
+};
+overlay.addEventListener('click',e=>{if(!marking)return;const b=overlay.getBoundingClientRect();points.push({x:Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),y:Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))});paintPoints()});
+$('inspect-undo').onclick=()=>{points.pop();paintPoints()};$('inspect-clear').onclick=()=>{points=[];paintPoints()};
+$('inspect-save').onclick=()=>{if(inspector)saveFrame(iv,inspector,points)};
+$('inspect-play').onclick=()=>{if(iv.paused){resetMarks();iv.play().catch(()=>{})}else iv.pause()};
+iv.addEventListener('play',()=>$('inspect-play').textContent='❚❚');
+iv.addEventListener('pause',()=>$('inspect-play').textContent='▶');
+iv.addEventListener('timeupdate',()=>{if(iv.duration){$('inspect-range').value=1000*iv.currentTime/iv.duration;$('inspect-time').textContent=tc(iv.currentTime)+' / '+tc(iv.duration)}});
+$('inspect-range').oninput=()=>{resetMarks();if(iv.duration)iv.currentTime=Math.min(iv.duration-.04,iv.duration*Number($('inspect-range').value)/1000)};
+cards.forEach(start);updateGlobal();
+})();
+</script>
+</body>
+</html>
