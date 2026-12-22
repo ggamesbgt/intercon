@@ -152,12 +152,20 @@ h1{font-size:clamp(25px,2.35vw,37px);margin:4px 0}
 }
 .cam-play{font-family:Arial,sans-serif}
 </style>
+<link rel="stylesheet" href="intercon-nav.css?v=20261223">
 </head>
 <body>
 <header class="top">
- <a class="brand" href="./" aria-label="Kembali ke Ringkasan IRA" title="Kembali ke Ringkasan IRA"><img src="ira/intercon.webp" alt="INTERCON"><span class="brand-divider"></span><div><strong>IRA</strong><small>DRONE INTELLIGENCE</small></div></a>
+ <a class="brand" href="./" aria-label="Kembali ke Ringkasan IRA" title="Kembali ke Ringkasan IRA"><img src="ira/intercon.webp" alt="INTERCON"><span class="brand-divider"></span><div><strong>DRONE DASHBOARD</strong><small>COMMAND CENTER</small></div></a>
  <div class="top-status"><span class="replay"><span class="replay-dot"></span> SIMULASI COMMAND CENTER</span><div class="clock"><span id="clock">--:--:--</span><small>WIB · waktu lokal</small></div></div>
 </header>
+<div class="ic-global ic-global-dark"><div class="ic-primary" role="navigation" aria-label="Menu utama INTERCON">
+  <a class="ic-main-link" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>INTELLIGENCE REVENUE ASSURANCE - IRA</span></a>
+  <a class="ic-main-link" href="traffic.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M4 12l3-5h10l3 5v6H4zM7 15h2m6 0h2M7 18v3m10-3v3"/></svg><span>TRAFFIC MANAGEMENT</span></a>
+  <a class="ic-main-link ic-current" href="Intercon_Drone_Dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3z M8 21h8m-4-4v4M7 13l3-3 3 2 4-4"/></svg><span>DRONE DASHBOARD</span></a>
+  <a class="ic-main-link" href="customer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-5A8 8 0 1 1 20 11Z M8 12h2l2-4 2 7 2-3h2"/></svg><span>CUSTOMER INTELLIGENCE</span></a>
+  <a class="ic-main-link" href="terminal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 8.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 10V3m-7 13h10"/></svg><span>AI R&amp;D</span></a>
+</div></div>
 <main id="modul">
  <section class="hero">
   <div><div class="eyebrow">PT INTERCON TERMINAL INDONESIA</div><h1>Drone Operations Center</h1><p>Belawan <span>·</span> Cakung <span>·</span> Panjang</p></div>
@@ -334,3 +342,4 @@ cards.forEach(start);updateGlobal();
 </script>
 </body>
 </html>
+

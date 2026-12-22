@@ -23,7 +23,7 @@ function select(label,opts,value,fn,ic=''){
  return `<label class="select">${ic?icon(ic):''}<select aria-label="${label}" onchange="${fn}">${opts.map((txt,i)=>`<option value="${i}" ${i===value?'selected':''}>${txt}</option>`).join('')}</select>${icon('down')}</label>`
 }
 let page=location.hash==='#faktur-pajak'?4:0,mon=0,depot=-1,group=0,frequency=0,rows=[],a={},offset=0,view=[],confirmPct=80,payPct=75,delayed,modal=$('panel')
-const names=['Ringkasan','Transaksi','Simulasi','Riwayat','Faktur pajak'],titles=['Intelligence Revenue Assurance (IRA)','Rincian transaksi','Simulasi pemulihan','Riwayat peninjauan','Faktur pajak'],
+const names=['Ringkasan','Transaksi','Simulasi','Riwayat','Faktur pajak'],titles=['INTELLIGENCE REVENUE ASSURANCE - IRA','Rincian transaksi','Simulasi pemulihan','Riwayat peninjauan','Faktur pajak'],
 metric=['Semua transaksi','Potensi tagihan','Ada tagihan','Ada pembayaran','Piutang terbuka','Tagihan koreksi','Kas dari koreksi']
 const emptyFilter=()=>({scope:0,s:-1,k:-1,issue:-1,status:-1,from:0,to:0,q:'',sort:0})
 let f=emptyFilter()
@@ -38,7 +38,7 @@ function go(i,opt={}){
 function change(d,m){depot=d;mon=m;go(page,page===1?{...f,from:0,to:0,q:''}:{})}
 function render(){
  rows=data.filter(x=>x.m===mon&&(depot<0||x.d===depot)).map(facts);a=totals(rows)
- $('nav').innerHTML=names.map((txt,i)=>`<button ${page===i?'class="active" aria-current="page"':''} onclick="${i===4?'fpOpen()':'go('+i+')'}">${icon(['overview','list','sim','history','file'][i])}${txt}</button>`).join('')
+ $('nav').innerHTML=[0,1,4,2,3].map(i=>`<button ${page===i?'class="active" aria-current="page"':''} onclick="${i===4?'fpOpen()':'go('+i+')'}">${icon(['overview','list','sim','history','file'][i])}${names[i]}</button>`).join('')
  $('info').innerHTML=icon('help');$('heading').textContent=titles[page]
  $('filters').innerHTML=select('Depo',['Semua depo',...depots],depot+1,'change(+this.value-1,mon)','pin')+
  select('Periode layanan',months.map((m,i)=>i?m+' 2026':'1–20 Des 2026'),mon,'change(depot,+this.value)','calendar')+`<button class="dark" title="Ekspor CSV" aria-label="Ekspor CSV" onclick="download()">${icon('download')}<span>Ekspor CSV</span></button>`
@@ -248,3 +248,4 @@ window.addEventListener('hashchange',()=>{
  else if(page===4)go(0)
 })
 render();
+

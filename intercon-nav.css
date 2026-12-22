@@ -1,0 +1,19 @@
+/* Shared primary product navigation and IRA secondary tools. */
+.ic-global{box-sizing:border-box;background:#fff;border-bottom:1px solid #dfe6eb;--ic-text:#536b7c;--ic-active:#007e78;--ic-hover:#eaf7f4}
+.ic-global.ic-global-dark{background:#0b1520;border-top:1px solid #243748;border-bottom:1px solid #243748;--ic-text:#a6bacb;--ic-active:#45e2ce;--ic-hover:#132a37}
+.ic-primary{margin:0 auto;width:min(1360px,92%);display:flex;align-items:stretch;justify-content:flex-start;gap:clamp(14px,2.1vw,30px);min-height:53px;flex-wrap:wrap}
+.ic-primary>a.ic-main-link{display:flex;align-items:center;gap:8px;min-width:0;padding:15px 0 12px;color:var(--ic-text);border-bottom:3px solid transparent;text-decoration:none;font-family:inherit;font-size:clamp(.72rem,.94vw,.875rem);line-height:1.35;font-weight:700;letter-spacing:.006em;white-space:nowrap;box-sizing:border-box}
+.ic-primary>a.ic-main-link svg{display:block;width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none}
+.ic-primary>a.ic-main-link:hover,.ic-primary>a.ic-main-link:focus-visible,.ic-primary>a.ic-main-link.ic-current{border-bottom-color:var(--ic-active);color:var(--ic-active);text-decoration:none}
+.ic-primary>a.ic-main-link:focus-visible{outline:2px solid var(--ic-active);outline-offset:-2px;border-radius:3px}
+.ic-subbar{background:#f7fafb;border-bottom:1px solid #dfe6eb}
+header nav.ic-ira-sub{width:min(1360px,92%);margin:0 auto;min-height:47px;display:flex;justify-content:flex-start;gap:clamp(14px,2.2vw,33px);align-items:stretch;flex-wrap:wrap;flex:initial}
+header nav.ic-ira-sub button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:11px 3px 9px;display:flex;align-items:center;gap:8px;min-height:43px;font-size:.875rem;font-weight:500;color:#5b7182;white-space:nowrap}
+header nav.ic-ira-sub button .icon{display:block;width:18px;height:18px}
+header nav.ic-ira-sub button.active,header nav.ic-ira-sub button:hover{color:#007e78;border-bottom-color:#00998e;background:transparent}
+header nav.ic-ira-sub button.active{font-weight:700}
+@media(max-width:1100px){.ic-primary{column-gap:20px;row-gap:0;min-height:45px}.ic-primary>a.ic-main-link{font-size:.75rem;padding:11px 0 9px;gap:6px}.ic-primary>a.ic-main-link svg{width:17px;height:17px;flex-basis:17px}}
+@media(max-width:650px){.ic-primary{gap:0 18px;padding-block:2px}.ic-primary>a.ic-main-link{font-size:.69rem;padding-block:10px 8px;letter-spacing:0}.ic-primary>a.ic-main-link span{white-space:normal}.ic-primary>a.ic-main-link:first-child{flex-basis:100%}.ic-primary>a.ic-main-link svg{width:16px;height:16px;flex-basis:16px}header nav.ic-ira-sub{gap:0 15px;justify-content:flex-start;min-height:42px}header nav.ic-ira-sub button{font-size:.76rem;gap:5px;padding:9px 0 7px;min-height:38px}header nav.ic-ira-sub button .icon{width:15px;height:15px}}
+html:has(.ic-ai-page){scroll-padding-top:133px}
+@media(max-width:1100px){html:has(.ic-ai-page){scroll-padding-top:175px}}
+@media(max-width:650px){html:has(.ic-ai-page){scroll-padding-top:220px}}

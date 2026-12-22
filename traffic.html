@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INTERCON | Traffic Intelligence</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INTERCON | Traffic Management</title>
 <meta name="description" content="Pemantauan koridor akses depo, CCTV publik dan simulasi antrean truk Intercon.">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/intercon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/intercon-32.png"><link rel="icon" type="image/svg+xml" sizes="any" href="assets/mark.svg?v=intercon1"><link rel="apple-touch-icon" href="assets/intercon-180.png">
 <link rel="stylesheet" href="ira/styles.css">
@@ -14,11 +14,18 @@
 @media(max-width:400px){.inputs{gap:5px}.inputs label{font-size:10px}.inputs input{padding:7px}.summary .klabel{font-size:11px}.summary small{font-size:11px}.trafficTitle h1{font-size:29px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" defer></script>
+<link rel="stylesheet" href="intercon-nav.css?v=20261223">
 </head><body>
 <header><div class="wrap identity"><a id="logo" href="./"><img src="ira/intercon.webp" alt="INTERCON"></a><div class="company"><strong>PT Intercon Terminal Indonesia</strong><p class="vision">INTERCON — From Container Depot to an AI-Driven Logistics Intelligence Company</p></div></div>
-<nav class="wrap navTraffic" aria-label="Navigasi utama"><a href="./">Ringkasan IRA</a><a href="terminal.html#modul">Modul AI</a><a href="Intercon_Drone_Dashboard.html">Drone Dashboard</a><a href="customer.html">Customer Intelligence</a><a href="traffic.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17h18M4 12l3-5h10l3 5v6H4zM7 15h2m6 0h2M7 18v3m10-3v3"/></svg>Traffic Intelligence</a></nav></header>
+<div class="ic-global"><div class="ic-primary" role="navigation" aria-label="Menu utama INTERCON">
+  <a class="ic-main-link" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>INTELLIGENCE REVENUE ASSURANCE - IRA</span></a>
+  <a class="ic-main-link ic-current" href="traffic.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M4 12l3-5h10l3 5v6H4zM7 15h2m6 0h2M7 18v3m10-3v3"/></svg><span>TRAFFIC MANAGEMENT</span></a>
+  <a class="ic-main-link" href="Intercon_Drone_Dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3z M8 21h8m-4-4v4M7 13l3-3 3 2 4-4"/></svg><span>DRONE DASHBOARD</span></a>
+  <a class="ic-main-link" href="customer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-5A8 8 0 1 1 20 11Z M8 12h2l2-4 2 7 2-3h2"/></svg><span>CUSTOMER INTELLIGENCE</span></a>
+  <a class="ic-main-link" href="terminal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 8.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 10V3m-7 13h10"/></svg><span>AI R&amp;D</span></a>
+</div></div></header>
 <main class="wrap">
-<div class="trafficTitle"><div><h1>Traffic Intelligence</h1><p>Pemantauan koridor akses depo dan keputusan pengaturan kedatangan truk.</p></div><div class="wib" id="clock"></div></div>
+<div class="trafficTitle"><div><h1>Traffic Management</h1><p>Pemantauan koridor akses depo dan keputusan pengaturan kedatangan truk.</p></div><div class="wib" id="clock"></div></div>
 <div class="branchbar" id="branches" aria-label="Pilih lokasi depo"></div>
 <section class="summary" aria-label="Ringkasan data">
 <div class="card focus"><p>Fokus pemantauan</p><b id="focus"></b><p id="focusSub"></p></div>
@@ -46,7 +53,7 @@
 <div class="bottomgrid"><section class="card insight"><div class="actionrow"><h2>Proyeksi jumlah truk menunggu</h2><span class="tag sim">Hasil model</span></div><div id="chart" class="chart"></div><div class="chartlabels"><span>Sekarang</span><span>+15 m</span><span>+30 m</span><span>+45 m</span><span>+60 m</span></div><p id="chartNote"></p></section>
 <section class="card insight"><h2>Prioritas tindakan</h2><div id="actions" class="actionlist"></div><p><a class="textlink" href="customer.html">Telusuri Customer Intelligence →</a></p></section></div>
 <details class="card sources"><summary>Sumber, metode dan keterbatasan</summary><p><b>Peta:</b> <a href="https://developers.google.com/waze/iframe/" target="_blank" rel="noopener">Waze Live Map embed resmi</a>, tanpa API key untuk tampilan peta. Lokasi Cakung, Belawan dan Sicanang berasal dari tautan peta yang ditentukan pengguna. Pin Panjang merupakan titik referensi dari <a href="https://www.courierslist.com/detail/indonesia/bandar-lampung/logistics-service/803224/pt-intercon-terminal-indonesia-panjang" target="_blank" rel="noopener">direktori publik</a> dan perlu dikonfirmasi terhadap gerbang aktual.</p><p><b>Kamera:</b> <a href="https://binamarga.pu.go.id/contents/cctv_tol" target="_blank" rel="noopener">Direktorat Jenderal Bina Marga</a> menayangkan CCTV yang dikelola Badan Usaha Jalan Tol. Video HLS diputar langsung dari sumber publik yang ditampilkan pada portal. Ketersediaan bergantung pada koneksi dan penyedia; status video berjalan tidak menjamin timestamp pengambilan kamera. Tidak ada perekaman atau identifikasi kendaraan. Port CCTV publik Jakarta lainnya: <a href="https://jakcctv.jakarta.go.id/publik" target="_blank" rel="noopener">JakCCTV</a>.</p><p><b>Customer Intelligence:</b> Topik “macet” pada Cakung sebanyak 8 ulasan menurut Google Maps, snapshot 23 Des 2026. Belawan memiliki satu komentar sampel terkait kemacetan (bukan total seluruh ulasan). Data ini merupakan sinyal keluhan, bukan ukuran kemacetan saat ini.</p><p><b>Model:</b> Q(t) = max(0, Q₀ + (kedatangan − kapasitas) × t dalam jam). Estimasi waktu tunggu saat ini = Q₀ / kapasitas × 60 menit; mendekati model FIFO dengan laju konstan, tidak memasukkan variabilitas layanan atau akses jalan. Nilai contoh sintetis dan observasi manual terpisah dari sumber peta/video. Saran hanya untuk supervisi operasional, keputusan akhir dan kapasitas wajib dikonfirmasi petugas.</p></details>
-</main><footer class="wrap"><b>INTERCON · Traffic Intelligence</b><span>Peta dan kamera eksternal · Model antrean berbasis input</span><a class="textlink" href="./">Kembali ke IRA →</a></footer>
+</main><footer class="wrap"><b>INTERCON · Traffic Management</b><span>Peta dan kamera eksternal · Model antrean berbasis input</span><a class="textlink" href="./">Kembali ke IRA →</a></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('id-ID'),pub='https://binamarga.pu.go.id/contents/cctv_tol',cakSource=pub+'/?id_ruas=6-tol-dalam-kota-kelapa-gading-pulo-gebang',belSource=pub+'/?id_ruas=belawan-medan-tanjung-morawa';
@@ -112,3 +119,4 @@ $('cams').addEventListener('click',e=>{const b=e.target.closest('[data-retry]');
 function start(){if(started)return;started=true;chooseSite(active)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()
 </script></body></html>
+
