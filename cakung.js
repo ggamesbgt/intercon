@@ -104,12 +104,26 @@ $('reset').onclick=()=>{for(const el of document.querySelectorAll('aside input')
 $('play').onclick=()=>{if(playing){stop();draw();return}if(step===plan.moves.length)jump(0);playing=true;$('play').textContent='Ⅱ Jeda'}
 $('seek').oninput=()=>{stop();jump(+$('seek').value)}
 $('back').onclick=()=>{stop();jump(step-1)};$('next').onclick=()=>{stop();jump(step+1)}
+const aerial=new Image()
+let useMap=true
+function setMap(on){
+ useMap=on
+ $('satellite').setAttribute('aria-pressed',String(on))
+ $('diagram').setAttribute('aria-pressed',String(!on))
+ draw()
+}
+$('satellite').onclick=()=>setMap(true)
+$('diagram').onclick=()=>setMap(false)
+aerial.onload=()=>{ $('satellite').disabled=false;draw() }
+aerial.onerror=()=>{ $('satellite').textContent='Citra tidak tersedia';setMap(false) }
+aerial.src='assets/cakung-satelit.webp'
 function draw(){
  if(!state)return
  let w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio),a=Math.cos(angle),b=Math.sin(angle),t=Math.sin(tilt),u=Math.cos(tilt)
  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);hits=[]
- const scale=zoom*Math.min((w-24)/(252*Math.abs(a)+180*Math.abs(b)),(h-48)/((252*Math.abs(b)+180*Math.abs(a))*t+23*u))
+ const satellite=useMap&&aerial.naturalWidth>0
+ const scale=(satellite?1.17:1)*zoom*Math.min((w-24)/(252*Math.abs(a)+180*Math.abs(b)),(h-48)/((252*Math.abs(b)+180*Math.abs(a))*t+23*u))
  const P=(x,y,z=0)=>[w/2+scale*(a*x-b*y),h*.54+scale*((b*x+a*y)*t-z*u)]
  function poly(ps,fill,stroke,width=.6){ctx.beginPath();ps.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
  function flat(x,y,l,r,color,line,z=0){poly([[x,y],[x+l,y],[x+l,y+r],[x,y+r]].map(([x,y])=>P(x,y,z)),color,line)}
@@ -120,6 +134,15 @@ function draw(){
  if(cargo&&scale>2.6)for(let k=1;k<r;k+=1.2)poly([P(X+.2,Y+k,z+q),P(X+l-.2,Y+k,z+q)],null,'#ffffff36',.45)
  }
  function tag(x,y,z,str,active=false){let [X,Y]=P(x,y,z);ctx.font='bold 12px Arial';let size=ctx.measureText(str).width+14;ctx.fillStyle=active?'#52ebd3':'#081929ef';ctx.fillRect(X-size/2,Y-10,size,20);ctx.fillStyle=active?'#061926':'white';ctx.textAlign='center';ctx.fillText(str,X,Y+4)}
+ if(satellite){
+ // Register image pixels to yard coordinates using the visible rows A, C, F and H.
+ const px=2.65,py=2.64,origin=P(-595/px,-386/py)
+ ctx.save()
+ ctx.transform(scale*a/px,scale*b*t/px,-scale*b/py,scale*a*t/py,...origin)
+ ctx.drawImage(aerial,0,0,1150,726)
+ ctx.fillStyle='#081b2b36';ctx.fillRect(0,0,1150,726)
+ ctx.restore()
+ }else{
  for(let x=-220;x<=220;x+=10){poly([P(x,-220),P(x,220)],null,'#85cee410');poly([P(-220,x),P(220,x)],null,'#85cee410')}
  box(0,0,-3,247,174,3,'#617785')
  flat(-103,-70,200,149,'#596f7c')
@@ -130,6 +153,7 @@ function draw(){
  for(let y=-52;y<80;y+=10)box(102,y,0,2.8,4,3,'#317469')
  box(-10,-79,0,205,13,5,'#93a8ae');box(-115,-30,0,13,83,6,'#93a8ae');box(94,60,0,10,24,4,'#bb7462')
  for(let i=-110;i<88;i+=6)flat(i,-85,.27,12,'#627c8b',5.05)
+ }
  for(let [x,y] of [[67,-56],[19,-46],[-29,41],[55,41]]){box(x,y,0,9,2.6,1.5,'#172c39');box(x+3.5,y,1,2.5,2.5,2,'#e3edef');box(x-1.3,y,1,6,2.5,2,'#e9a640')}
  const m=plan.moves[step],target=new Set(run.ids),colors=['#db6650','#4aaebd','#b5c6cb','#287caa','#ec9849','#b44046','#2cac93','#d5d7bf']
  for(const s of slots){flat(s.x-1.25,s.y-s.len/2,2.5,s.len,zone===s.key?'#5fcab5':'#334858','#b1c9cb');if(state[s.idx].length)flat(s.x-1.65-state[s.idx].length*.5,s.y-s.len/2+.4,2.6,s.len,'#0a19294a')}
@@ -143,7 +167,7 @@ function draw(){
  tag(gate.x,gate.y,4,'Gate')
  if(m){let f=m.from,g=m.to,at=f===gate?0:(state[f.idx].length-1)*2.62,end=g===gate?0:state[g.idx].length*2.62
  const path=[P(f.x,f.y,at+3),P(f.x,f.y,17),P(g.x,f.y,17),P(g.x,g.y,17),P(g.x,g.y,end+3)]
- ctx.beginPath();path.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#ffcc53';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([])
+ ctx.beginPath();path.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#382a1380';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#ffda54';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([])
  const p=progress,cl=n=>Math.min(1,Math.max(0,n)),ratio=Math.abs(g.x-f.x)/dist(f,g),v=cl((p-.2)/.6)
  if(p)box(f.x+(g.x-f.x)*cl(v/(ratio||1)),f.y+(g.y-f.y)*cl((v-ratio)/(1-ratio||1)),at+(17-at)*cl(p*5)-(17-end)*cl((p-.8)*5),2.45,(f.len||g.len),2.6,'#ffe273')
  }
