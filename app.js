@@ -60,6 +60,7 @@ function openDemo(i){
   link.href='verifikasi.html'+(i===2?'#3d':'');
   link.textContent=i===2?'Putar atap dari foto 3,4 dtk ↗':'Verifikasi garis & nomor • 3,4 dtk ↗';
   content.querySelector('aside').prepend(link)
+  if(i===2){const sim=document.createElement('a');sim.href='cakung.html';sim.className='primary';sim.style.cssText='display:flex;margin-bottom:12px';sim.textContent='Simulasi bongkar muat Cakung ↗';link.before(sim)}
  }
  modal.scrollTop=0;$('#close').focus({preventScroll:true})
 }
